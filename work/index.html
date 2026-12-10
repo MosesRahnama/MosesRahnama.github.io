@@ -631,6 +631,41 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media (forced-colors: active) { #math .paper-venue { color: CanvasText; background: Canvas; border-color: CanvasText; } }
 </style>
 <style>a.doc-btn{display:inline-block;text-decoration:none;line-height:normal}a.doc-btn:hover{text-decoration:none}</style>
+<script id="work-analytics-suite">
+(function () {
+  try {
+    if (location.hash === "#owner-device") {
+      localStorage.setItem("work-owner", "1");
+      localStorage.setItem("alts-owner", "1");
+      localStorage.setItem("skipgc", "t");
+    }
+    window.__workOwner = localStorage.getItem("work-owner") === "1" || localStorage.getItem("alts-owner") === "1";
+  } catch (e) { window.__workOwner = false; }
+  window.goatcounter = {
+    no_onload: !!window.__workOwner,
+    path: function () { return "/work/" + location.hash; }
+  };
+  window.addEventListener("hashchange", function () {
+    if (!window.__workOwner && window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: "/work/" + location.hash });
+    }
+  });
+  document.addEventListener("click", function (ev) {
+    if (window.__workOwner || !(window.goatcounter && window.goatcounter.count)) return;
+    var a = ev.target && ev.target.closest && ev.target.closest("a[href]");
+    if (!a) return;
+    var h = a.getAttribute("href") || "";
+    if (h.indexOf("docs/") === 0 || /^Moses-Rahnama-Work-Samples\.pdf/i.test(h)) {
+      window.goatcounter.count({ path: "work-out:" + h.split("#")[0], title: (a.textContent || h).trim().slice(0, 80), event: true });
+    } else if (/^https?:/i.test(h)) {
+      window.goatcounter.count({ path: "work-out:" + h.replace(/^https?:\/\//i, "").slice(0, 90), title: (a.textContent || h).trim().slice(0, 80), event: true });
+    }
+  }, true);
+})();
+</script>
+<script>if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !navigator.webdriver && !window.__workOwner) { var w = document.createElement("script"); w.id = "warmly-script-loader"; w.defer = true; w.src = "https://opps-widget.getwarmly.com/warmly.js?clientId=9fc9352849ab84aa83218b3a9e95f850"; document.head.appendChild(w); }</script>
+<script>if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !navigator.webdriver && !window.__workOwner) { (function(ss,ex){window.ldfdr=window.ldfdr||function(){(ldfdr._q=ldfdr._q||[]).push([].slice.call(arguments));};(function(d,s){var fs=d.getElementsByTagName(s)[0];var cs=d.createElement(s);cs.src="https://sc.lfeeder.com/lftracker_v1_"+ss+(ex?"_"+ex:"")+".js";cs.async=1;fs.parentNode.insertBefore(cs,fs);})(document,"script");})("lYNOR8x5kDb7WQJZ"); }</script>
+<script data-goatcounter="https://mosesrahnama.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="portfolio">
 <a class="skip" href="#top">Skip to projects</a>
