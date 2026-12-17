@@ -105,13 +105,13 @@
       h2 { font-size: clamp(2rem, 3.2vw, 2.75rem); letter-spacing: -.036em }
       h3 { font-size: clamp(1.45rem, 2.25vw, 1.96rem); letter-spacing: -.022em }
       h3 a { color: inherit }
-      h3 a:hover, .headline:hover { color: var(--accent) }
+      h3 a:hover { color: var(--accent) }
       li { list-style: none }
-      .nav-inner, .hero-inner, .press-inner, main, footer { max-width: var(--maxw); margin-inline: auto }
+      .nav-inner, .hero-inner, main, footer { max-width: var(--maxw); margin-inline: auto }
       .skip, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
       .skip:focus { top: 1rem; left: 1rem; z-index: 10; padding: .6rem; width: auto; height: auto; clip-path: none; background: var(--surface) }
       nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border) }
-      .nav-inner, .nav-links, .contact, .actions, .meta, .press-inner { display: flex; align-items: center }
+      .nav-inner, .nav-links, .contact, .actions, .meta { display: flex; align-items: center }
       .nav-inner { min-height: var(--nav); gap: clamp(1.7rem, 5vw, 5rem) }
       .wordmark { font: 600 1.95rem/1 var(--serif); letter-spacing: -.085em; color: var(--heading) }
       .wordmark span { color: var(--accent) }
@@ -122,7 +122,7 @@
       .nav-links a:hover, .nav-links a[aria-current], .contact a:hover, .email:hover { color: var(--accent) }
       .email { margin-left: auto }
       .email span + span { display: none }
-      .email::after, .contact a::after, .headline::after, .btn[target]::after, .paper-link::after {
+      .email::after, .contact a::after, .btn[target]::after, .paper-link::after {
         content: "↗" / ""; font: 1.04em/1 var(--sans); margin-left: .32em; color: var(--accent)
       }
       .hero { overflow: hidden; background: linear-gradient(108deg,var(--bg) 10%,var(--bg-soft) 93%) }
@@ -130,10 +130,10 @@
       .hero-copy { position: relative; width: 54% }
       .hero-art { position: absolute; inset: 0 -8vw 0 45%; pointer-events: none; background: radial-gradient(ellipse at 58% 52%,var(--gold-dim),transparent 68%) }
       .hero-art canvas { width: 100%; height: 100%; display: block; mask-image: linear-gradient(90deg,transparent 0%,black 24%,black 93%,transparent) }
-      .eyebrow, .press-label, .meta, .badge, .identifier {
+      .eyebrow, .meta, .badge, .identifier {
         font: .75rem/1.45 var(--mono); color: var(--muted); letter-spacing: .07em
       }
-      .eyebrow, .press-label { display: flex; align-items: center; gap: .8rem; color: var(--accent); letter-spacing: .14em; text-transform: uppercase }
+      .eyebrow { display: flex; align-items: center; gap: .8rem; color: var(--accent); letter-spacing: .14em; text-transform: uppercase }
       .eyebrow::before { content: ""; background: var(--accent); width: 2.6rem; height: 1px }
       h1 { font-size: clamp(3rem, 6.55vw, 6rem); letter-spacing: -.056em; margin: 1.1rem 0 .7rem; line-height: 1.03; font-weight: 500 }
       .tagline { color: var(--accent); font: 400 clamp(1.4rem,2vw,1.9rem)/1.3 var(--serif); letter-spacing: -.014em }
@@ -142,14 +142,6 @@
       .contact a { color: var(--heading) }
       .contact a::after { color: var(--muted); font-size: .92em }
       .contact a:hover::after, .btn:hover::after { color: inherit }
-      .press-line { background: var(--surface); border-block: 1px solid var(--border) }
-      .press-inner { padding-block: 1.5rem; gap: 1.65rem }
-      .press-label, .byline { flex-shrink: 0 }
-      .press-label { font-size: .73rem; letter-spacing: .1em; border-right: 1px solid var(--border-hi); padding-right: 1.6rem }
-      .byline { color: var(--heading); font-size: .86rem; font-weight: 600 }
-      .byline time { display: block; color: var(--muted); font-weight: 400; font-size: .77rem }
-      .headline { color: var(--heading); font: 400 clamp(1.12rem,1.42vw,1.32rem)/1.35 var(--serif); display: flex; align-items: center; gap: 1rem; flex: 1; text-wrap: pretty }
-      .headline::after { margin-left: auto; font-size: 1.35rem }
       main section { padding-block: clamp(3.2rem,5vw,4.75rem) }
       main section + section { border-top: 1px solid var(--border) }
       .section-head { margin-bottom: 1.85rem }
@@ -198,11 +190,8 @@
       .stack .meta { grid-column: 1; grid-row: 1 / span 5; padding-right: .65rem }
       .stack > .card > :not(.meta) { grid-column: 2 }
       .outlet { color: var(--heading); font: 600 1.18rem/1.25 var(--serif) }
-      .stack .feature { background: linear-gradient(115deg,var(--accent-dim),var(--surface)); border: 1px solid var(--border-hi); border-radius: var(--radius); padding: 2rem; margin-bottom: .2rem }
-      .feature .outlet { color: var(--accent); font-size: 1.52rem }
-      .feature + .press { border-top: none }
       .quote { font: 400 1.135rem/1.55 var(--serif); color: var(--text); margin-top: 1rem; padding-left: 1rem; border-left: 2px solid var(--border-hi) }
-      .feature .quote { border-color: var(--accent); color: var(--heading) }
+
       .press .attrib { color: var(--muted); font-size: .89rem }
       .stack .actions { margin-top: .75rem }
       .stack > :last-child, .papers > :last-child { padding-bottom: 0 }
@@ -223,9 +212,6 @@
         #repos .grid { grid-template-columns: 1fr }
         .paper { grid-template-columns: minmax(9rem,21%) 1fr }
         .paper-actions { grid-column: 2; flex-direction: row; gap: 1.5rem; padding-top: .75rem }
-        .stack .feature { padding: 1.6rem }
-        .press-inner { gap: 1.2rem }
-        .press-label { padding-right: 1.15rem }
         .actions { gap: .3rem 1rem }
       }
       @media (max-width: 800px) {
@@ -243,11 +229,6 @@
         .paper, .stack > .card { grid-template-columns: 1fr; padding-block: 1.75rem }
         .paper-meta, .stack .meta { flex-direction: row; flex-wrap: wrap; align-items: baseline; margin-bottom: .85rem; gap: .4rem .9rem; padding: 0 }
         .stack .meta, .stack > .card > :not(.meta), .paper-actions { grid-row: auto; grid-column: 1 }
-        .stack .feature { padding: 1.3rem }
-        .press-inner { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; padding-block: 1.15rem }
-        .byline time { display: inline; padding-left: .6rem }
-        .headline { grid-column: 1 / -1 }
-        .press-label { padding-right: 1rem }
         .section-head { margin-bottom: 1.25rem }
       }
       @media (max-width: 585px) {
@@ -268,11 +249,7 @@
         .contact::before { display: none }
         .contact a, .btn, .paper-link { font-size: .825rem }
         .contact a:first-child { flex-basis: 100%; color: var(--accent) }
-        .press-label { font-size: .65rem; padding-right: .75rem }
-        .press-inner { gap: .4rem .8rem }
-        .headline { font-size: 1.12rem; align-items: flex-start }
-        .headline::after { font-size: 1.1rem }
-        .stack .feature, .grid .card { padding: 1.18rem }
+        .grid .card { padding: 1.18rem }
         .pro .meta, .meta, .identifier { font-size: .69rem }
         .stats { gap: .7rem }
         .stat .num { font-size: 1.37rem }
@@ -359,14 +336,6 @@
         </div>
       </div>
     </header>
-
-    <aside class="press-line" aria-label="Latest coverage">
-      <div class="press-inner">
-        <span class="press-label">In the media</span>
-        <span class="byline">Primary <time datetime="2026-12-11">11 Dec 2026</time></span>
-        <a class="headline" href="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" data-goatcounter-click="out:theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" target="_blank" rel="noopener">Duplicated data in recursive code can blind standard automated proofs of program termination</a>
-      </div>
-    </aside>
 
     <main>
       <section id="projects">
@@ -807,21 +776,19 @@
         </div>
 
         <div class="stack">
-          <article class="card feature" id="primary-interview">
+          <div class="card press" id="primary-interview">
             <div class="meta">
               <span class="outlet">Primary</span>
               <time datetime="2026-12-11">11 December 2026</time>
               <span>AI-Tech · Interview</span>
             </div>
             <h3><a href="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" data-goatcounter-click="out:theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" target="_blank" rel="noopener">Duplicated data in recursive code can blind standard automated proofs of program termination</a></h3>
-            <p class="attrib">In an interview with Primary, Moses Rahnama describes a recursive program that grows in size as it approaches termination. Two copies contain identical data, but only one carries the next recursive call. Their positions distinguish their roles.</p>
             <blockquote class="quote">“[A] decoder returns one value per observation, and two states in one fiber with different target values make every decoder wrong on one of them.”</blockquote>
+            <p class="attrib">In an interview with Primary, Moses Rahnama describes a recursive program that grows in size as it approaches termination. Two copies contain identical data, but only one carries the next recursive call. Their positions distinguish their roles.</p>
             <div class="actions">
-              <a class="btn primary" href="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" data-goatcounter-click="out:theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" target="_blank" rel="noopener">Read on Primary</a>
-              <a class="btn" href="#orientation">Orientation Boundary</a>
-              <a class="btn" href="#observer-determinacy">Observer Determinacy</a>
+              <a class="btn" href="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" data-goatcounter-click="out:theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" target="_blank" rel="noopener">Read on Primary</a>
             </div>
-          </article>
+          </div>
           <div class="card press">
             <div class="meta">
               <span class="outlet">Financial Times · Opinion</span>
