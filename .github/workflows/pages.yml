@@ -25,6 +25,16 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: '.'
+      - name: Allow time for GitHub to index the Pages upload
+        run: sleep 15
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+# Change log: 2026-12-17. The deploy job looked up a shared name immediately.
+# Each attempt now uses a distinct name and waits 15 seconds to avoid missing
+# uploads on the first attempt and duplicate matches on subsequent attempts.
+# Signed: gpt-6.3-astra | ChatGPT Web | direct by Moses | session unknown | 2026-12-17 08:52 UTC
