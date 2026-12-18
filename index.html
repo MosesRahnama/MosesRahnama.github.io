@@ -112,14 +112,23 @@
       .skip:focus { top: 1rem; left: 1rem; z-index: 10; padding: .6rem; width: auto; height: auto; clip-path: none; background: var(--surface) }
       nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border) }
       .nav-inner, .nav-links, .contact, .actions, .meta { display: flex; align-items: center }
-      .nav-inner { min-height: var(--nav); gap: clamp(1.7rem, 5vw, 5rem) }
+      .nav-inner { min-height: var(--nav); gap: clamp(1.35rem, 3.3vw, 3.5rem) }
       .wordmark { font: 600 1.95rem/1 var(--serif); letter-spacing: -.085em; color: var(--heading) }
       .wordmark span { color: var(--accent) }
-      .nav-links { gap: clamp(1.2rem, 2.5vw, 2.7rem) }
-      .nav-links a, .email, .contact a, .btn, .paper-link { font-weight: 500; font-size: .875rem; line-height: 1.45; color: var(--text) }
-      .nav-links a { padding: .5rem 0; position: relative }
-      .nav-links a[aria-current]::after { content: ""; height: 2px; background: var(--accent); position: absolute; inset: auto 0 0 }
-      .nav-links a:hover, .nav-links a[aria-current], .contact a:hover, .email:hover { color: var(--accent) }
+      .email, .contact a, .btn, .paper-link { font-weight: 500; font-size: .875rem; line-height: 1.45; color: var(--text) }
+      .nav-links { gap: clamp(.4rem, .9vw, .85rem) }
+      .nav-links a {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 2.75rem; padding: .5rem .85rem;
+        border: 1px solid var(--border); border-radius: var(--radius);
+        background: var(--surface); color: var(--heading);
+        font: 600 1.05rem/1.25 var(--sans); white-space: nowrap;
+      }
+      .nav-links a:hover, .nav-links a[aria-current] {
+        background: var(--accent-dim); color: var(--accent); border-color: var(--border-hi);
+      }
+      .nav-links a[aria-current] { border-color: var(--accent) }
+      .contact a:hover, .email:hover { color: var(--accent) }
       .email { margin-left: auto }
       .email span + span { display: none }
       .email::after, .contact a::after, .btn[target]::after, .paper-link::after {
@@ -142,6 +151,16 @@
       .contact a { color: var(--heading) }
       .contact a::after { color: var(--muted); font-size: .92em }
       .contact a:hover::after, .btn:hover::after { color: inherit }
+      .latest-media {
+        margin-top: 1.65rem; max-width: 36.5rem; padding: .8rem 1rem .85rem;
+        background: var(--surface); border: 1px solid var(--border);
+        border-inline-start: 3px solid var(--accent); border-radius: var(--radius);
+      }
+      .latest-media h2 { font: 600 .8rem/1.4 var(--sans); letter-spacing: .045em; color: var(--accent) }
+      .latest-media p { margin-top: .3rem; line-height: 1.4 }
+      .latest-media a { color: var(--heading); font-weight: 600; text-decoration-color: var(--border-hi) }
+      .latest-media a:hover, .latest-media a:focus-visible { color: var(--accent); text-decoration-color: currentColor }
+      .latest-media time { display: block; margin-top: .35rem; color: var(--muted); font-size: .83rem }
       main section { padding-block: clamp(3.2rem,5vw,4.75rem) }
       main section + section { border-top: 1px solid var(--border) }
       .section-head { margin-bottom: 1.85rem }
@@ -204,7 +223,9 @@
       .disclaimer { font-size: .79rem; margin-top: .8rem; max-width: 52rem }
       @media (max-width: 1050px) {
         :root { --maxw: 90vw }
-        .nav-inner { gap: 2rem }
+        .nav-inner { gap: 1.35rem }
+        .email span:first-child { display: none }
+        .email span + span { display: inline }
         .hero-copy { width: 61% }
         .hero-art { inset: 0 -15vw 0 50% }
         .intro { max-width: 31rem }
@@ -217,10 +238,9 @@
       @media (max-width: 800px) {
         :root { --nav: 4rem }
         .nav-inner { justify-content: space-between; gap: .85rem }
-        .nav-links { gap: 1rem }
+        .nav-links { gap: .35rem }
+        .nav-links a { padding-inline: .6rem; font-size: 1rem }
         .email { margin: 0 }
-        .email span:first-child { display: none }
-        .email span + span { display: inline }
         .hero-copy { width: 80% }
         .hero-art { inset: 0 -18vw 0 44%; opacity: .62 }
         .hero-art canvas { mask-image: linear-gradient(90deg,transparent 4%, black 64%) }
@@ -231,11 +251,11 @@
         .stack .meta, .stack > .card > :not(.meta), .paper-actions { grid-row: auto; grid-column: 1 }
         .section-head { margin-bottom: 1.25rem }
       }
+      @media (max-width: 680px) {
+        .email { display: none }
+      }
       @media (max-width: 585px) {
         .wordmark { font-size: 1.48rem }
-        .email { display: none }
-        .nav-links { gap: clamp(.55rem, 3vw, 1.05rem) }
-        .nav-links a { font-size: clamp(.725rem,3.1vw,.85rem) }
         .hero-inner { padding: 3rem 0 2rem }
         .hero-copy { width: 100% }
         .hero-art { inset: 0 -18vw auto 40%; opacity: .57; height: 10.3rem; mask-image: linear-gradient(black,transparent 97%) }
@@ -260,7 +280,16 @@
         .quote { font-size: 1.06rem }
         main section { padding-block: 2.45rem }
       }
-      @media (min-width: 586px) { .contact .mobile-email { display: none } }
+      @media (max-width: 580px) {
+        :root { --nav: 6.5rem }
+        .nav-inner { gap: .75rem }
+        .nav-links {
+          display: grid; flex: 1; align-items: stretch;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        }
+        .nav-links a { white-space: normal; padding: .32rem .4rem; text-align: center }
+      }
+      @media (min-width: 681px) { .contact .mobile-email { display: none } }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto }
         * { transition: none }
@@ -274,7 +303,7 @@
         <a class="wordmark" href="#top" aria-label="Moses Rahnama, home">MR<span>.</span></a>
         <div class="nav-links">
           <a href="#projects">Projects</a>
-          <a href="#research">Research</a>
+          <a href="#research">Academic Research</a>
           <a href="#media">Media</a>
           <a href="#repos">Repositories</a>
         </div>
@@ -333,6 +362,11 @@
              aria-label="Google Scholar">Scholar</a
           >
           </div>
+          <section class="latest-media" aria-labelledby="latest-media-title">
+            <h2 id="latest-media-title">Latest media coverage</h2>
+            <p><a href="#primary-interview">Primary interview on automated proofs of program termination</a></p>
+            <time datetime="2026-12-11">11 December 2026</time>
+          </section>
         </div>
       </div>
     </header>
@@ -648,7 +682,7 @@
 
       <section id="research" aria-labelledby="research-title">
         <div class="section-head">
-          <h2 id="research-title">Research papers</h2>
+          <h2 id="research-title">Academic Research</h2>
           <p>Research on termination proofs, the information available to a proof checker, and the ability of language models to construct and recognize proofs.</p>
         </div>
         <ul class="papers">
@@ -656,19 +690,14 @@
             <div class="paper-meta">
               <span class="badge manuscript">Manuscript</span>
               <span>December 2026</span>
-
             </div>
             <div class="paper-body">
-              <h3><a class="paper-title" href="https://github.com/MosesRahnama/The-Orientation-Boundary/blob/main/6.OBSERVATION_BOUNDARY_ALGEBRA_CLAIM_INDEX.md" data-goatcounter-click="out:github.com/MosesRahnama/The-Orientation-Boundary/blob/main/6.OBSERVATION_BOUNDARY_ALGEBRA_CLAIM_INDEX.md" target="_blank" rel="noopener">The Observation-Boundary Algebra: Entangled Merged Pairs and a Universal Licensed Transformer</a></h3>
+              <h3>The Observation-Boundary Algebra: Entangled Merged Pairs and a Universal Licensed Transformer</h3>
               <p class="paper-blurb">Two distinct states can leave the same record. The paper characterizes the information lost in that merger and the extra information needed to recover a target.</p>
               <details>
                 <summary><span>Method and results</span><span>Hide details</span><span class="sr-only"> for The Observation-Boundary Algebra: Entangled Merged Pairs and a Universal Licensed Transformer</span></summary>
                 <p>For finite state spaces, the algebra generated by state projections and record-preserving permutations splits into a product of full matrix algebras, one for each record. A merged pair gives the matrix algebra of a single qubit. The paper connects the variance of a binary label to the concurrence of a specified purification.</p>
               </details>
-            </div>
-            <div class="paper-actions">
-
-              <a class="paper-link" href="https://github.com/MosesRahnama/The-Orientation-Boundary/blob/main/6.OBSERVATION_BOUNDARY_ALGEBRA_CLAIM_INDEX.md" data-goatcounter-click="out:github.com/MosesRahnama/The-Orientation-Boundary/blob/main/6.OBSERVATION_BOUNDARY_ALGEBRA_CLAIM_INDEX.md" target="_blank" rel="noopener">Proof index</a>
             </div>
           </li>
           <li class="paper" id="recursor-test">
@@ -1242,4 +1271,16 @@
   the same plain press entry layout and article link as Financial Times.
   The two internal paper links were removed from this entry.
   Signed: gpt-6-2-chat-thinking | ChatGPT Web | direct by Moses | session unknown | 2026-12-17 18:21 UTC
+-->
+<!-- Change log. 2026-12-18 06:14:18 UTC
+  Main navigation previously used 14px text and smaller labels on phones.
+  Section links now use 16px to 16.8px text and at least 44px of height.
+  The links form two rows on narrow screens to keep the labels readable.
+  The Research link and Research papers heading now read Academic Research.
+  The Observation-Boundary Algebra title and Proof index action previously
+  linked to a claim index. The manuscript title is plain text and the action
+  is removed because the paper has no public SSRN link.
+  Latest media coverage now features the Primary interview in the hero.
+  The feature links to the existing Media entry with the original article link.
+  Signed: gpt-6.2-sol | Codex desktop | direct by Moses | session 01a27c9a-95af-7a01-9111-29760248f796 | 2026-12-18 06:14:18 UTC
 -->
