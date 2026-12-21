@@ -135,7 +135,7 @@
         content: "↗" / ""; font: 1.04em/1 var(--sans); margin-left: .32em; color: var(--accent)
       }
       .hero { overflow: hidden; background: linear-gradient(108deg,var(--bg) 10%,var(--bg-soft) 93%) }
-      .hero-inner { position: relative; padding-block: clamp(3.4rem,5.5vw,5.45rem) }
+      .hero-inner { position: relative; padding-block: clamp(3.4rem,5.5vw,5.45rem) clamp(2rem,3.2vw,3rem) }
       .hero-copy { position: relative; width: 54% }
       .hero-art { position: absolute; inset: 0 -8vw 0 45%; pointer-events: none; background: radial-gradient(ellipse at 58% 52%,var(--gold-dim),transparent 68%) }
       .hero-art canvas { width: 100%; height: 100%; display: block; mask-image: linear-gradient(90deg,transparent 0%,black 24%,black 93%,transparent) }
@@ -152,15 +152,55 @@
       .contact a::after { color: var(--muted); font-size: .92em }
       .contact a:hover::after, .btn:hover::after { color: inherit }
       .latest-media {
-        margin-top: 1.65rem; max-width: 36.5rem; padding: .8rem 1rem .85rem;
-        background: var(--surface); border: 1px solid var(--border);
-        border-inline-start: 3px solid var(--accent); border-radius: var(--radius);
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(1.4rem, 3vw, 2.75rem);
+        max-width: var(--maxw);
+        margin: 0 auto clamp(2rem, 3vw, 3rem);
+        padding: clamp(1.25rem, 2.45vw, 2.1rem);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-inline-start: 3px solid var(--accent);
+        border-radius: var(--radius);
       }
-      .latest-media h2 { font: 600 .8rem/1.4 var(--sans); letter-spacing: .045em; color: var(--accent) }
-      .latest-media p { margin-top: .3rem; line-height: 1.4 }
-      .latest-media a { color: var(--heading); font-weight: 600; text-decoration-color: var(--border-hi) }
-      .latest-media a:hover, .latest-media a:focus-visible { color: var(--accent); text-decoration-color: currentColor }
-      .latest-media time { display: block; margin-top: .35rem; color: var(--muted); font-size: .83rem }
+      .latest-media .meta { font-size: .78rem; letter-spacing: .045em }
+      .latest-media .meta span { color: var(--accent); font-weight: 600 }
+      .latest-media h2 {
+        margin-top: .65rem;
+        font-size: clamp(1.5rem, 2.12vw, 1.95rem);
+        letter-spacing: -.022em;
+        line-height: 1.2;
+        text-wrap: balance;
+      }
+      .latest-media h2 a { color: inherit }
+      .latest-media h2 a:hover, .latest-media h2 a:focus-visible { color: var(--accent) }
+      .latest-media p { margin-top: .8rem; font-size: .97rem; line-height: 1.55; text-wrap: pretty }
+      .latest-media figure {
+        padding-inline-start: clamp(1.4rem, 3vw, 2.75rem);
+        border-inline-start: 1px solid var(--border-hi);
+      }
+      .latest-media blockquote {
+        color: var(--heading);
+        font: 400 clamp(1.16rem, 1.52vw, 1.42rem)/1.42 var(--serif);
+        text-wrap: pretty;
+      }
+      .latest-media figcaption {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: .35rem 1rem;
+        margin-top: 1rem;
+        font-size: .86rem;
+      }
+      .latest-media .btn { color: var(--accent) }
+      .latest-media .btn:hover { color: var(--heading) }
+      @media (max-width: 850px) {
+        .latest-media { grid-template-columns: 1fr; gap: 1.15rem }
+        .latest-media figure { border: 0; border-top: 1px solid var(--border-hi); padding: 1.1rem 0 0 }
+      }
       main section { padding-block: clamp(3.2rem,5vw,4.75rem) }
       main section + section { border-top: 1px solid var(--border) }
       .section-head { margin-bottom: 1.85rem }
@@ -362,14 +402,25 @@
              aria-label="Google Scholar">Scholar</a
           >
           </div>
-          <section class="latest-media" aria-labelledby="latest-media-title">
-            <h2 id="latest-media-title">Primary feature</h2>
-            <p><a href="#primary-interview">Proving that a growing program will stop</a></p>
-            <p>A program can copy data while counting down to zero. Moses Rahnama explains the limits of proof checkers that measure progress by size.</p>
-            <time datetime="2026-12-11">11 December 2026</time>
-          </section>
         </div>
       </div>
+      <section class="latest-media" aria-labelledby="latest-media-title">
+        <div>
+          <div class="meta">
+            <span>Primary feature</span>
+            <time datetime="2026-12-11">11 December 2026</time>
+          </div>
+          <h2 id="latest-media-title"><a href="#primary-interview">Duplicated data in recursive code can blind standard automated proofs of program termination</a></h2>
+          <p>When recursive software duplicates data during countdown loops, proof assistants can suffer an informational collision that conceals whether the program will ever finish.</p>
+        </div>
+        <figure>
+          <blockquote cite="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination">“a decoder returns one value per observation, and two states in one fiber with different target values make every decoder wrong on one of them.”</blockquote>
+          <figcaption>
+            <strong>Moses Rahnama</strong>
+            <a class="btn" href="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" data-goatcounter-click="out:theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" target="_blank" rel="noopener">Read on Primary</a>
+          </figcaption>
+        </figure>
+      </section>
     </header>
 
     <main>
@@ -818,8 +869,9 @@
               <span>AI-Tech · Interview</span>
             </div>
             <h3><a href="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" data-goatcounter-click="out:theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" target="_blank" rel="noopener">Duplicated data in recursive code can blind standard automated proofs of program termination</a></h3>
-            <blockquote class="quote">“[A] decoder returns one value per observation, and two states in one fiber with different target values make every decoder wrong on one of them.”</blockquote>
-            <p class="attrib">In the interview, Moses Rahnama describes a program that copies a piece of data every time its counter falls. One copy goes into the output, and the other stays in the next call. A proof checker can use the falling counter to show that this program stops.</p>
+            <p>When recursive software duplicates data during countdown loops, proof assistants can suffer an informational collision that conceals whether the program will ever finish.</p>
+            <blockquote class="quote" cite="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination">“a decoder returns one value per observation, and two states in one fiber with different target values make every decoder wrong on one of them.”</blockquote>
+            <p class="attrib">Moses Rahnama, interviewed by Primary</p>
             <div class="actions">
               <a class="btn" href="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" data-goatcounter-click="out:theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" target="_blank" rel="noopener">Read on Primary</a>
             </div>
