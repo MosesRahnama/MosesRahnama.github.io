@@ -363,8 +363,9 @@
           >
           </div>
           <section class="latest-media" aria-labelledby="latest-media-title">
-            <h2 id="latest-media-title">Latest media coverage</h2>
-            <p><a href="#primary-interview">Primary interview on automated proofs of program termination</a></p>
+            <h2 id="latest-media-title">Primary feature</h2>
+            <p><a href="#primary-interview">Proving that a growing program will stop</a></p>
+            <p>A program can copy data while counting down to zero. Moses Rahnama explains the limits of proof checkers that measure progress by size.</p>
             <time datetime="2026-12-11">11 December 2026</time>
           </section>
         </div>
@@ -686,25 +687,6 @@
           <p>Research on termination proofs, the information available to a proof checker, and the ability of language models to construct and recognize proofs.</p>
         </div>
         <ul class="papers">
-          <li class="paper" id="recursor-test">
-            <div class="paper-meta">
-              <span class="badge zenodo">Zenodo</span>
-              <span>December 2026</span>
-              <span class="identifier">10.5281/zenodo.24900983</span>
-            </div>
-            <div class="paper-body">
-              <h3><a class="paper-title" href="https://zenodo.org/records/24900983" data-goatcounter-click="out:zenodo.org/records/24900983" target="_blank" rel="noopener">The Primitive Recursor Test: Construction-Recognition Gap and Representation-Shift Failure in Formal Reasoning in LLMs</a></h3>
-              <p class="paper-blurb">Across 4,160 sessions with 30 language models, the benchmark tests whether models can predict termination, construct a valid proof and recognize a supplied proof.</p>
-              <details>
-                <summary><span>Method and results</span><span>Hide details</span><span class="sr-only"> for The Primitive Recursor Test: Construction-Recognition Gap and Representation-Shift Failure in Formal Reasoning in LLMs</span></summary>
-                <p>On the original two rules, 215 of 240 unaided responses gave the correct verdict and 85 passed the full proof check. Of those 85, only two derived the proof directly from the rules. In the recognition task, 452 of 480 responses recognized the proof based on the falling counter.</p>
-              </details>
-            </div>
-            <div class="paper-actions">
-              <a class="paper-link" href="https://zenodo.org/records/24900983" data-goatcounter-click="out:zenodo.org/records/24900983" target="_blank" rel="noopener">Read paper</a>
-              <a class="paper-link" href="https://github.com/MosesRahnama/The-Primitive-Recursor-Test" data-goatcounter-click="out:github.com/MosesRahnama/The-Primitive-Recursor-Test" target="_blank" rel="noopener">Data and code</a>
-            </div>
-          </li>
           <li class="paper" id="rta79">
             <div class="paper-meta">
               <span class="badge arxiv">arXiv</span>
@@ -722,25 +704,6 @@
             <div class="paper-actions">
               <a class="paper-link" href="https://arxiv.org/abs/2611.37976v1" data-goatcounter-click="out:arxiv.org/abs/2611.37976v1" target="_blank" rel="noopener">Read paper</a>
               <a class="paper-link" href="https://github.com/MosesRahnama/The-Orientation-Boundary/blob/main/5.LEMMA_64_COUNTEREXAMPLE.md" data-goatcounter-click="out:github.com/MosesRahnama/The-Orientation-Boundary/blob/main/5.LEMMA_64_COUNTEREXAMPLE.md" target="_blank" rel="noopener">Lean results</a>
-            </div>
-          </li>
-          <li class="paper" id="confluence">
-            <div class="paper-meta">
-              <span class="badge ssrn">SSRN</span>
-              <span>July 2026 · Revised October 2026</span>
-              <span class="identifier">10.2139/ssrn.7037939</span>
-            </div>
-            <div class="paper-body">
-              <h3><a class="paper-title" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7037939" data-goatcounter-click="out:papers.ssrn.com/sol3/papers.cfm?abstract_id=7037939" target="_blank" rel="noopener">Confluence on the Normalizing Core: Normal Forms Without Termination or Global Normalization</a></h3>
-              <p class="paper-blurb">A rewrite system can admit infinite paths and still yield a unique result whenever a computation finishes. The paper characterizes that property by restricting attention to terms that can reach a normal form.</p>
-              <details>
-                <summary><span>Method and results</span><span>Hide details</span><span class="sr-only"> for Confluence on the Normalizing Core: Normal Forms Without Termination or Global Normalization</span></summary>
-                <p>Within this normalizing core, confluence means that any two branches from the same term can reach a common term. The Lean 4 formalization establishes the equivalence between confluence on the core and uniqueness of normal forms reached by reduction. Uniqueness under conversion requires an additional condition.</p>
-              </details>
-            </div>
-            <div class="paper-actions">
-              <a class="paper-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7037939" data-goatcounter-click="out:papers.ssrn.com/sol3/papers.cfm?abstract_id=7037939" target="_blank" rel="noopener">Read paper</a>
-              <a class="paper-link" href="https://github.com/MosesRahnama/The-Orientation-Boundary/blob/main/3.CONFLUENCE_ON_THE_NORMALIZING_CORE_CLAIM_INDEX.md" data-goatcounter-click="out:github.com/MosesRahnama/The-Orientation-Boundary/blob/main/3.CONFLUENCE_ON_THE_NORMALIZING_CORE_CLAIM_INDEX.md" target="_blank" rel="noopener">Lean results</a>
             </div>
           </li>
           <li class="paper" id="orientation">
@@ -781,6 +744,44 @@
               <a class="paper-link" href="https://github.com/MosesRahnama/The-Orientation-Boundary/blob/main/2.OPERATIONAL_INEXPRESSIBILITY_CLAIM_INDEX.md" data-goatcounter-click="out:github.com/MosesRahnama/The-Orientation-Boundary/blob/main/2.OPERATIONAL_INEXPRESSIBILITY_CLAIM_INDEX.md" target="_blank" rel="noopener">Lean results</a>
             </div>
           </li>
+          <li class="paper" id="recursor-test">
+            <div class="paper-meta">
+              <span class="badge zenodo">Zenodo</span>
+              <span>December 2026</span>
+              <span class="identifier">10.5281/zenodo.24900983</span>
+            </div>
+            <div class="paper-body">
+              <h3><a class="paper-title" href="https://zenodo.org/records/24900983" data-goatcounter-click="out:zenodo.org/records/24900983" target="_blank" rel="noopener">The Primitive Recursor Test: Construction-Recognition Gap and Representation-Shift Failure in Formal Reasoning in LLMs</a></h3>
+              <p class="paper-blurb">Across 4,160 sessions with 30 language models, the benchmark tests whether models can predict termination, construct a valid proof and recognize a supplied proof.</p>
+              <details>
+                <summary><span>Method and results</span><span>Hide details</span><span class="sr-only"> for The Primitive Recursor Test: Construction-Recognition Gap and Representation-Shift Failure in Formal Reasoning in LLMs</span></summary>
+                <p>On the original two rules, 215 of 240 unaided responses gave the correct verdict and 85 passed the full proof check. Of those 85, only two derived the proof directly from the rules. In the recognition task, 452 of 480 responses recognized the proof based on the falling counter.</p>
+              </details>
+            </div>
+            <div class="paper-actions">
+              <a class="paper-link" href="https://zenodo.org/records/24900983" data-goatcounter-click="out:zenodo.org/records/24900983" target="_blank" rel="noopener">Read paper</a>
+              <a class="paper-link" href="https://github.com/MosesRahnama/The-Primitive-Recursor-Test" data-goatcounter-click="out:github.com/MosesRahnama/The-Primitive-Recursor-Test" target="_blank" rel="noopener">Data and code</a>
+            </div>
+          </li>
+          <li class="paper" id="confluence">
+            <div class="paper-meta">
+              <span class="badge ssrn">SSRN</span>
+              <span>July 2026 · Revised October 2026</span>
+              <span class="identifier">10.2139/ssrn.7037939</span>
+            </div>
+            <div class="paper-body">
+              <h3><a class="paper-title" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7037939" data-goatcounter-click="out:papers.ssrn.com/sol3/papers.cfm?abstract_id=7037939" target="_blank" rel="noopener">Confluence on the Normalizing Core: Normal Forms Without Termination or Global Normalization</a></h3>
+              <p class="paper-blurb">A rewrite system can admit infinite paths and still yield a unique result whenever a computation finishes. The paper characterizes that property by restricting attention to terms that can reach a normal form.</p>
+              <details>
+                <summary><span>Method and results</span><span>Hide details</span><span class="sr-only"> for Confluence on the Normalizing Core: Normal Forms Without Termination or Global Normalization</span></summary>
+                <p>Within this normalizing core, confluence means that any two branches from the same term can reach a common term. The Lean 4 formalization establishes the equivalence between confluence on the core and uniqueness of normal forms reached by reduction. Uniqueness under conversion requires an additional condition.</p>
+              </details>
+            </div>
+            <div class="paper-actions">
+              <a class="paper-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7037939" data-goatcounter-click="out:papers.ssrn.com/sol3/papers.cfm?abstract_id=7037939" target="_blank" rel="noopener">Read paper</a>
+              <a class="paper-link" href="https://github.com/MosesRahnama/The-Orientation-Boundary/blob/main/3.CONFLUENCE_ON_THE_NORMALIZING_CORE_CLAIM_INDEX.md" data-goatcounter-click="out:github.com/MosesRahnama/The-Orientation-Boundary/blob/main/3.CONFLUENCE_ON_THE_NORMALIZING_CORE_CLAIM_INDEX.md" target="_blank" rel="noopener">Lean results</a>
+            </div>
+          </li>
           <li class="paper" id="observation-boundary">
             <div class="paper-meta">
               <span class="badge zenodo">Zenodo</span>
@@ -818,7 +819,7 @@
             </div>
             <h3><a href="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" data-goatcounter-click="out:theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" target="_blank" rel="noopener">Duplicated data in recursive code can blind standard automated proofs of program termination</a></h3>
             <blockquote class="quote">“[A] decoder returns one value per observation, and two states in one fiber with different target values make every decoder wrong on one of them.”</blockquote>
-            <p class="attrib">In an interview with Primary, Moses Rahnama describes a recursive program that grows in size as it approaches termination. Two copies contain identical data, but only one carries the next recursive call. Their positions distinguish their roles.</p>
+            <p class="attrib">In the interview, Moses Rahnama describes a program that copies a piece of data every time its counter falls. One copy goes into the output, and the other stays in the next call. A proof checker can use the falling counter to show that this program stops.</p>
             <div class="actions">
               <a class="btn" href="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" data-goatcounter-click="out:theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" target="_blank" rel="noopener">Read on Primary</a>
             </div>
