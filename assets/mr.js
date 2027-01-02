@@ -81,7 +81,7 @@
 
   function view() {
     var kept = L.search.slice(1).split("&").filter(function (part) {
-      return part && (part.length < 90 || /^node=/.test(part)) && !/^(mv|ref|r|utm_[a-z]+|gclid|fbclid|_ga|_gl)=/i.test(part);
+      return /^node=/.test(part) || (part.length < 90 && /^(view|level|q|s|focus|papers|kind|status)=./.test(part));
     }).join("&");
     return kept ? Q + kept : "";
   }
@@ -174,11 +174,12 @@
     try { url = new URL(link.href, L.href); } catch (e) { return; }
     if (!/^https?:$/.test(url.protocol)) return;
     var outside = url.host !== L.host;
-    var full = url.host + url.pathname + url.search + url.hash;
+    var secret = /(token|key|code|auth|sig|nonce|pass|session|jwt|ticket|secret|otp|mail)[a-z0-9_-]*=/i.test(url.search + url.hash);
+    var full = url.host + url.pathname + (secret ? "" : url.search + url.hash);
     var document_ = DOC.test(url.pathname) || link.hasAttribute("download") ||
       (ALTS && (url.pathname.indexOf("/documents/") >= 0 || url.pathname.indexOf("filing.html") >= 0));
     if (document_) {
-      send("doc", (link.hasAttribute("download") ? "dl:" : "open:") + (outside ? full : url.pathname + url.search), true, extra);
+      send("doc", (link.hasAttribute("download") ? "dl:" : "open:") + (outside ? full : url.pathname + (secret ? "" : url.search)), true, extra);
     } else if (outside) {
       send("out", "out:" + full, true, extra);
       if (OTHER_SITE.test(url.host) && !/[&]mv=|^.mv=/.test(url.search)) {
@@ -188,7 +189,7 @@
         try { W.goatcounter.count({ path: "out:" + full.slice(0, 90), title: label || full.slice(0, 80), event: true }); } catch (e) { }
       }
     } else if (url.pathname !== L.pathname) {
-      send("in", "in:" + url.pathname + url.hash, true, extra);
+      send("in", "in:" + url.pathname + (secret ? "" : url.hash), true, extra);
     }
   }, true);
 
