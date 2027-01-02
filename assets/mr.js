@@ -11,7 +11,8 @@
   var ALTS = /(^|\.)alts\.minaanalytics\.com$|sslip\.io$/.test(L.hostname);
   var BASE = (ALTS ? "" : "https://alts.minaanalytics.com") + "/terminal/favicon.ico";
   var SRC = ALTS ? "" : "main";
-  var OTHER_SITE = /^(mosesrahnama\.github\.io|alts\.minaanalytics\.com|(www\.)?minaanalytics\.com)$/;
+  var OTHER_SITE = /^(mosesrahnama\.github\.io|((alts|app|www)\.)?minaanalytics\.com)$/;
+  var SECRET = /(token|key|code|auth|sig|nonce|pass|session|jwt|ticket|secret|otp|mail|handoff)[a-z0-9_-]*=/i;
   var DOC = /\.(pdf|zip|csv|xlsx|xls|docx|doc|pptx|ppt|tex|bib|ipynb)$/i;
 
   function get(store, key) { try { return store.getItem(key) || ""; } catch (e) { return ""; } }
@@ -85,9 +86,14 @@
     }).join("&");
     return kept ? Q + kept : "";
   }
+  function mark() {
+    var text = L.hash;
+    try { text = decodeURIComponent(text); } catch (e) { text = L.hash; }
+    return text.indexOf("=") >= 0 && (!ALTS || SECRET.test(text)) ? "" : L.hash;
+  }
   function page() {
-    if (ALTS) return ((L.pathname.replace(/^\/terminal/, "") || "/") + L.hash).slice(0, 200);
-    return (view() + L.hash).slice(0, 400);
+    if (ALTS) return ((L.pathname.replace(/^\/terminal/, "") || "/") + mark()).slice(0, 200);
+    return (view() + mark()).slice(0, 400);
   }
   var shown = page(), waiting = shown;
   function moved() {
@@ -174,7 +180,7 @@
     try { url = new URL(link.href, L.href); } catch (e) { return; }
     if (!/^https?:$/.test(url.protocol)) return;
     var outside = url.host !== L.host;
-    var secret = /(token|key|code|auth|sig|nonce|pass|session|jwt|ticket|secret|otp|mail)[a-z0-9_-]*=/i.test(url.search + url.hash);
+    var secret = SECRET.test(url.search + url.hash);
     var full = url.host + url.pathname + (secret ? "" : url.search + url.hash);
     var document_ = DOC.test(url.pathname) || link.hasAttribute("download") ||
       (ALTS && (url.pathname.indexOf("/documents/") >= 0 || url.pathname.indexOf("filing.html") >= 0));
