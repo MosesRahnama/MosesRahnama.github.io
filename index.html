@@ -1,0 +1,1504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moses Rahnama - Markets Research, Data &amp; Formal Methods</title>
+    <meta
+      name="description"
+      content="Moses Rahnama’s research on energy and private markets, data infrastructure and formal methods. Selected projects, papers, Lean 4 proofs and press coverage."
+    />
+    <meta name="author" content="Moses Rahnama" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Moses Rahnama - Markets Research, Data &amp; Formal Methods"
+    />
+    <meta
+      property="og:description"
+      content="Moses Rahnama’s research on energy and private markets, data infrastructure and formal methods. Selected projects, papers, Lean 4 proofs and press coverage."
+    />
+    <meta property="og:url" content="https://mosesrahnama.github.io/" />
+    <meta name="twitter:card" content="summary" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%230792e3' text-anchor='middle'%3EMR%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Website visitor identification (skipped on localhost, automated browsers, and #owner-device marked devices) -->
+    <script>
+      try {
+        if (location.hash === "#owner-device") {
+          localStorage.setItem("work-owner", "1");
+          localStorage.setItem("alts-owner", "1");
+          localStorage.setItem("skipgc", "t");
+          history.replaceState(null, "", location.pathname + location.search);
+        }
+        window.__workOwner = localStorage.getItem("work-owner") === "1" || localStorage.getItem("alts-owner") === "1";
+      } catch (e) { window.__workOwner = false; }
+      window.goatcounter = { no_onload: !!window.__workOwner };
+      if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !navigator.webdriver && !window.__workOwner) {
+        var _wm = document.createElement("script");
+        _wm.id = "warmly-script-loader";
+        _wm.defer = true;
+        _wm.src = "https://opps-widget.getwarmly.com/warmly.js?clientId=9fc9352849ab84aa83218b3a9e95f850";
+        document.head.appendChild(_wm);
+        (function (ss, ex) {
+          window.ldfdr = window.ldfdr || function () { (ldfdr._q = ldfdr._q || []).push([].slice.call(arguments)); };
+          (function (d, s) {
+            var fs = d.getElementsByTagName(s)[0];
+            var cs = d.createElement(s);
+            cs.src = "https://sc.lfeeder.com/lftracker_v1_" + ss + (ex ? "_" + ex : "") + ".js";
+            cs.async = 1;
+            fs.parentNode.insertBefore(cs, fs);
+          })(document, "script");
+        })("lYNOR8x5kDb7WQJZ");
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg: #0b0e14;
+        --bg-soft: #0f131c;
+        --surface: #12161f;
+        --surface-2: #171d28;
+        --border: #27313f;
+        --border-hi: #394961;
+        --text: #c3ccdb;
+        --heading: #f1f5fc;
+        --muted: #a0aec3;
+        --accent: #87bbff;
+        --accent-dim: #6aa8ff12;
+        --gold: #0792e3;
+        --gold-dim: #0792e322;
+        --green: #4ec9a0;
+        --brand-linkedin: #4d9be6;
+        --brand-github: #e6edf3;
+        --brand-arxiv: #f0645c;
+        --brand-zenodo: #4ec9a0;
+        --brand-ssrn: #5b8fd6;
+        --brand-scholar: #7aa7f7;
+        --radius: 10px;
+        --maxw: min(1220px, 87vw);
+        --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+        --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+        --nav: 4.6rem;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0 }
+      html { scroll-padding-top: var(--nav); scroll-behavior: smooth }
+      body { background: var(--bg); color: var(--text); font: 1rem/1.65 var(--sans); -webkit-font-smoothing: antialiased }
+      a { color: var(--accent); text-decoration: none; transition: color .15s, background-color .15s }
+      a:hover, summary:hover { color: var(--heading) }
+      a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 3px }
+      p a { text-decoration: underline; text-decoration-color: var(--border-hi); text-underline-offset: .18em }
+      a:hover { text-decoration-color: currentColor }
+      h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.16; color: var(--heading); text-wrap: pretty }
+      h2 { font-size: clamp(2rem, 3.2vw, 2.75rem); letter-spacing: -.036em }
+      h3 { font-size: clamp(1.45rem, 2.25vw, 1.96rem); letter-spacing: -.022em }
+      h3 a { color: inherit }
+      h3 a:hover { color: var(--accent) }
+      li { list-style: none }
+      .nav-inner, .hero-inner, main, footer { max-width: var(--maxw); margin-inline: auto }
+      .skip, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+      .skip:focus { top: 1rem; left: 1rem; z-index: 10; padding: .6rem; width: auto; height: auto; clip-path: none; background: var(--surface) }
+      nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border) }
+      .nav-inner, .nav-links, .contact, .actions, .meta { display: flex; align-items: center }
+      .nav-inner { min-height: var(--nav); gap: clamp(1.35rem, 3.3vw, 3.5rem) }
+      .wordmark { font: 600 1.95rem/1 var(--serif); letter-spacing: -.085em; color: var(--heading) }
+      .wordmark span { color: var(--accent) }
+      .email, .contact a, .btn, .paper-link { font-weight: 500; font-size: .875rem; line-height: 1.45; color: var(--text) }
+      .nav-links { gap: clamp(.4rem, .9vw, .85rem) }
+      .nav-links a {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 2.75rem; padding: .5rem .85rem;
+        border: 1px solid var(--border); border-radius: var(--radius);
+        background: var(--surface); color: var(--heading);
+        font: 600 1.05rem/1.25 var(--sans); white-space: nowrap;
+      }
+      .nav-links a:hover, .nav-links a[aria-current] {
+        background: var(--accent-dim); color: var(--accent); border-color: var(--border-hi);
+      }
+      .nav-links a[aria-current] { border-color: var(--accent) }
+      .contact a:hover, .email:hover { color: var(--accent) }
+      .email { margin-left: auto }
+      .email span + span { display: none }
+      .email::after, .contact a::after, .btn[target]::after, .paper-link::after {
+        content: "↗" / ""; font: 1.04em/1 var(--sans); margin-left: .32em; color: var(--accent)
+      }
+      .hero { overflow: hidden; background: linear-gradient(108deg,var(--bg) 10%,var(--bg-soft) 93%) }
+      .hero-inner { position: relative; padding-block: clamp(3.4rem,5.5vw,5.45rem) clamp(2rem,3.2vw,3rem) }
+      .hero-copy { position: relative; width: 54% }
+      .hero-art { position: absolute; inset: 0 -8vw 0 45%; pointer-events: none; background: radial-gradient(ellipse at 58% 52%,var(--gold-dim),transparent 68%) }
+      .hero-art canvas { width: 100%; height: 100%; display: block; mask-image: linear-gradient(90deg,transparent 0%,black 24%,black 93%,transparent) }
+      .eyebrow, .meta, .badge, .identifier {
+        font: .75rem/1.45 var(--mono); color: var(--muted); letter-spacing: .07em
+      }
+      .eyebrow { display: flex; align-items: center; gap: .8rem; color: var(--accent); letter-spacing: .14em; text-transform: uppercase }
+      .eyebrow::before { content: ""; background: var(--accent); width: 2.6rem; height: 1px }
+      h1 { font-size: clamp(3rem, 6.55vw, 6rem); letter-spacing: -.056em; margin: 1.1rem 0 .7rem; line-height: 1.03; font-weight: 500 }
+      .tagline { color: var(--accent); font: 400 clamp(1.4rem,2vw,1.9rem)/1.3 var(--serif); letter-spacing: -.014em }
+      .intro { margin-top: 1.35rem; font-size: 1.025rem; line-height: 1.7; max-width: 36.5rem; text-wrap: pretty }
+      .contact { margin-top: 1.8rem; gap: .65rem 1.5rem; flex-wrap: wrap }
+      .contact a { color: var(--heading) }
+      .contact a::after { color: var(--muted); font-size: .92em }
+      .contact a:hover::after, .btn:hover::after { color: inherit }
+      .latest-media {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(1.4rem, 3vw, 2.75rem);
+        max-width: var(--maxw);
+        margin: 0 auto clamp(2rem, 3vw, 3rem);
+        padding: clamp(1.25rem, 2.45vw, 2.1rem);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-inline-start: 3px solid var(--accent);
+        border-radius: var(--radius);
+      }
+      .latest-media .meta { font-size: .78rem; letter-spacing: .045em }
+      .latest-media .meta span { color: var(--accent); font-weight: 600 }
+      .latest-media h2 {
+        margin-top: .65rem;
+        font-size: clamp(1.28rem, 1.75vw, 1.6rem);
+        letter-spacing: -.022em;
+        line-height: 1.2;
+        text-wrap: balance;
+      }
+      .latest-media h2 a { color: inherit }
+      .latest-media h2 a::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        inset-inline-start: -3px;
+        border-radius: var(--radius);
+      }
+      .latest-media h2 a:hover, .latest-media h2 a:focus-visible { color: var(--accent) }
+      .latest-media p { margin-top: .8rem; font-size: .97rem; line-height: 1.55; text-wrap: pretty }
+      .latest-media figure {
+        padding-inline-start: clamp(1.4rem, 3vw, 2.75rem);
+        border-inline-start: 1px solid var(--border-hi);
+      }
+      .latest-media blockquote {
+        color: var(--heading);
+        font: 400 clamp(1.04rem, 1.27vw, 1.18rem)/1.45 var(--serif);
+        text-wrap: pretty;
+      }
+      .latest-media figcaption {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: .35rem 1rem;
+        margin-top: 1rem;
+        font-size: .86rem;
+      }
+      .latest-media .btn { position: relative; z-index: 1; color: var(--accent) }
+      .latest-label { max-width: var(--maxw); margin: 0 auto .85rem }
+      .latest-media .btn:hover { color: var(--heading) }
+      @media (max-width: 850px) {
+        .latest-media { grid-template-columns: 1fr; gap: 1.15rem }
+        .latest-media figure { border: 0; border-top: 1px solid var(--border-hi); padding: 1.1rem 0 0 }
+      }
+      .solved-note { max-width: var(--maxw); margin: -.25rem auto .85rem; font-size: .97rem }
+      .solved {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.45rem;
+        max-width: var(--maxw);
+        margin: 0 auto clamp(2rem, 3vw, 3rem);
+      }
+      .solved article {
+        display: flex;
+        flex-direction: column;
+        padding: clamp(1.25rem, 2.3vw, 2rem);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-inline-start: 3px solid var(--green);
+        border-radius: var(--radius);
+      }
+      .solved .meta { color: var(--text); font-size: .8rem; letter-spacing: .045em }
+      .solved .meta span:first-child { color: var(--green); font-weight: 600 }
+      .solved h2 { margin-top: .6rem; font-size: clamp(1.5rem, 2.15vw, 2rem); letter-spacing: -.026em; text-wrap: balance }
+      .solved h2 a { color: inherit }
+      .solved h2 a:hover { color: var(--accent) }
+      .solved article > p { margin: .8rem 0 .7rem; font-size: .97rem; line-height: 1.55; text-wrap: pretty }
+      .solved .actions { margin-top: auto }
+      .solved .btn { color: var(--accent) }
+      .solved .btn:hover { color: var(--heading) }
+      @media (max-width: 850px) { .solved { grid-template-columns: 1fr } }
+      main section { padding-block: clamp(3.2rem,5vw,4.75rem) }
+      main section + section { border-top: 1px solid var(--border) }
+      .section-head { margin-bottom: 1.85rem }
+      .section-head p { color: var(--muted); margin-top: .65rem; max-width: 50rem; text-wrap: pretty }
+      .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.45rem; align-items: start }
+      .card { min-width: 0; font-size: .945rem; overflow-wrap: anywhere }
+      .grid .card { padding: clamp(1.45rem,2.3vw,2.05rem); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius) }
+      .meta { color: var(--muted); gap: .5rem 1rem; text-transform: uppercase; flex-wrap: wrap; line-height: 1.5 }
+      .pro .meta { justify-content: space-between; font-size: .73rem; margin-bottom: .95rem }
+      .pro .meta span:first-child { color: var(--accent) }
+      .card p, .paper p { margin-top: .9rem; text-wrap: pretty }
+      .stats { margin: 1.4rem 0 .95rem; padding: 1.15rem 0; border-block: 1px solid var(--border); display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem }
+      .stat .num { display: block; color: var(--heading); font: 500 1.67rem/1.24 var(--serif); font-variant-numeric: lining-nums tabular-nums }
+      .stat .lbl { display: block; font-size: .77rem; line-height: 1.43; margin-top: .28rem; color: var(--muted) }
+      summary { cursor: pointer; width: fit-content; list-style: none; color: var(--accent); font: 500 .84rem/1.6 var(--sans); padding: .33rem 0 }
+      summary::-webkit-details-marker { display: none }
+      summary::before { content: "+" / ""; font-size: 1.15em; margin-right: .5em }
+      details[open] > summary::before { content: "−" / "" }
+      .chips { display: flex; flex-wrap: wrap; gap: .4rem; padding-block: .65rem }
+      .chip { background: var(--surface-2); padding: .2rem .55rem; border-radius: 4px; font-size: .78rem }
+      .actions { gap: .6rem 1rem; flex-wrap: wrap; margin-top: 1.15rem }
+      .btn { color: var(--text); font-size: .84rem; font-weight: 500; padding: .5rem 0 }
+      .btn.primary, .paper-link, .paper-drawer summary { color: var(--accent) }
+      .btn:hover, .paper-link:hover { color: var(--heading); text-decoration: underline; text-underline-offset: .22em }
+      .paper-drawer { margin-top: .7rem }
+      .paper-item { display: flex; align-items: center; gap: 1rem; justify-content: space-between; border-top: 1px solid var(--border); padding: .9rem 0 }
+      .paper-item h4 { font: 600 .92rem/1.45 var(--sans) }
+      .paper-item p { color: var(--muted); font-size: .84rem; margin-top: .3rem }
+      .paper, .stack > .card { display: grid; grid-template-columns: minmax(10rem,18%) 1fr; column-gap: 2rem; align-items: start; border-top: 1px solid var(--border); padding-block: 2.2rem }
+      .paper { grid-template-columns: minmax(10rem,18%) 1fr 8rem }
+      .paper-meta, .stack .meta { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; color: var(--muted); font: 400 .83rem/1.55 var(--sans); text-transform: none; letter-spacing: 0; padding-top: .25rem }
+      .badge { font: 600 .92rem var(--sans); color: var(--accent); letter-spacing: 0 }
+      .badge.arxiv { color: var(--brand-arxiv) }
+      .badge.zenodo { color: var(--brand-zenodo) }
+      .identifier { font-size: .75rem; letter-spacing: -.03em; overflow-wrap: anywhere }
+      .paper-body, .stack h3, .stack p, .stack .quote { max-width: 51rem }
+      .paper h3, .press h3, #repos h3 { font-size: clamp(1.36rem,1.85vw,1.65rem); line-height: 1.2 }
+      .paper p, .quote { font-size: .97rem }
+      .paper .paper-blurb strong { color: var(--heading); font: 700 1.2rem/1.35 var(--serif) }
+      .related {
+        grid-column: 2;
+        max-width: 51rem;
+        margin-top: 1.5rem;
+        padding: clamp(1.1rem, 1.7vw, 1.45rem) clamp(1.1rem, 2vw, 1.7rem);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+      .related h4 { font: 600 1rem/1.45 var(--sans); color: var(--accent) }
+      .related-paper { margin-top: 1rem; padding-top: 1.15rem; border-top: 1px solid var(--border) }
+      .related-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .9rem; font-size: .83rem }
+      .related h5 { margin-top: .5rem; font: 500 1.32rem/1.24 var(--serif); letter-spacing: -.02em; color: var(--heading); text-wrap: pretty }
+      .related h5 a { color: inherit }
+      .related h5 a:hover { color: var(--accent) }
+      .related .paper-blurb strong { font-size: 1.06rem }
+      .related-actions { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: .95rem }
+      @media (max-width: 800px) { .related { grid-column: 1 } }
+      .m { font-family: var(--serif); font-size: 1.06em; white-space: nowrap }
+      .m sub, .m sup { font-size: .72em; line-height: 0 }
+      .paper .formula { color: var(--heading); font-size: 1.12rem; line-height: 1.6; padding-left: 1.1rem }
+      .paper details { margin-top: .55rem }
+      .paper details p { margin-block: .4rem .6rem; color: var(--text) }
+      .paper details[open] summary span:first-child, .paper details:not([open]) summary span:nth-child(2) { display: none }
+      .paper-actions { display: flex; flex-direction: column; align-items: flex-end; gap: .7rem; padding-top: .4rem }
+      .paper-link { color: var(--text) }
+      .paper-link:first-child { color: var(--accent) }
+      .paper-link:hover { text-decoration: underline }
+      .stack .meta { grid-column: 1; grid-row: 1 / span 5; padding-right: .65rem }
+      .stack > .card > :not(.meta) { grid-column: 2 }
+      .outlet { color: var(--heading); font: 600 1.18rem/1.25 var(--serif) }
+      .quote { font: 400 1.135rem/1.55 var(--serif); color: var(--text); margin-top: 1rem; padding-left: 1rem; border-left: 2px solid var(--border-hi) }
+
+      .press .attrib { color: var(--muted); font-size: .89rem }
+      .stack .actions { margin-top: .75rem }
+      .stack > :last-child, .papers > :last-child { padding-bottom: 0 }
+      #repos .grid { grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch }
+      #repos .card { padding: 1.5rem }
+      #repos .meta { margin: 1rem 0; font-size: .72rem; color: var(--accent); justify-content: flex-start }
+      #repos h3 a::after { content: "↗" / ""; font: 400 .72em/1 var(--sans); color: var(--accent); margin-left: .45rem }
+      #repos .card p { font-size: .9rem }
+      footer { padding: 2.2rem 0 3.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .855rem; overflow-wrap: anywhere }
+      .disclaimer { font-size: .79rem; margin-top: .8rem; max-width: 52rem }
+      @media (max-width: 1050px) {
+        :root { --maxw: 90vw }
+        .nav-inner { gap: 1.35rem }
+        .email span:first-child { display: none }
+        .email span + span { display: inline }
+        .hero-copy { width: 61% }
+        .hero-art { inset: 0 -15vw 0 50% }
+        .intro { max-width: 31rem }
+        .contact { gap: .65rem 1rem }
+        #repos .grid { grid-template-columns: 1fr }
+        .paper { grid-template-columns: minmax(9rem,21%) 1fr }
+        .paper-actions { grid-column: 2; flex-direction: row; gap: 1.5rem; padding-top: .75rem }
+        .actions { gap: .3rem 1rem }
+      }
+      @media (max-width: 800px) {
+        :root { --nav: 4rem }
+        .nav-inner { justify-content: space-between; gap: .85rem }
+        .nav-links { gap: .35rem }
+        .nav-links a { padding-inline: .6rem; font-size: 1rem }
+        .email { margin: 0 }
+        .hero-copy { width: 80% }
+        .hero-art { inset: 0 -18vw 0 44%; opacity: .62 }
+        .hero-art canvas { mask-image: linear-gradient(90deg,transparent 4%, black 64%) }
+        .intro { width: 90% }
+        .grid { grid-template-columns: 1fr }
+        .paper, .stack > .card { grid-template-columns: 1fr; padding-block: 1.75rem }
+        .paper-meta, .stack .meta { flex-direction: row; flex-wrap: wrap; align-items: baseline; margin-bottom: .85rem; gap: .4rem .9rem; padding: 0 }
+        .stack .meta, .stack > .card > :not(.meta), .paper-actions { grid-row: auto; grid-column: 1 }
+        .section-head { margin-bottom: 1.25rem }
+      }
+      @media (max-width: 680px) {
+        .email { display: none }
+      }
+      @media (max-width: 585px) {
+        .wordmark { font-size: 1.48rem }
+        .hero-inner { padding: 3rem 0 2rem }
+        .hero-copy { width: 100% }
+        .hero-art { inset: 0 -18vw auto 40%; opacity: .57; height: 10.3rem; mask-image: linear-gradient(black,transparent 97%) }
+        .hero-art canvas { mask-image: linear-gradient(90deg,transparent 3%,black 52%) }
+        h1 { font-size: 12.1vw; margin-block: .95rem .6rem }
+        .tagline { font-size: clamp(1.18rem,5.2vw,1.55rem) }
+        .intro { width: 100%; font-size: .96rem; line-height: 1.6; margin-top: 1rem }
+        .contact { margin-top: 1.3rem; gap: .6rem clamp(.5rem, 3.4vw, 1.1rem) }
+        .contact a:not(.mobile-email)::after { content: none }
+        .contact a:not(.mobile-email) { font-size: clamp(.75rem, 3.45vw, .85rem) }
+        .contact::before { display: none }
+        .contact a, .btn, .paper-link { font-size: .825rem }
+        .contact a:first-child { flex-basis: 100%; color: var(--accent) }
+        .grid .card { padding: 1.18rem }
+        .pro .meta, .meta, .identifier { font-size: .69rem }
+        .stats { gap: .7rem }
+        .stat .num { font-size: 1.37rem }
+        .stat .lbl { font-size: .75rem }
+        .paper-meta, .stack .meta { font-size: .8rem }
+        .paper-actions, .actions { flex-wrap: wrap; gap: .3rem 1rem }
+        .card p, .paper p, .section-head p { font-size: .93rem }
+        .quote { font-size: 1.06rem }
+        main section { padding-block: 2.45rem }
+      }
+      @media (max-width: 580px) {
+        :root { --nav: 6.5rem }
+        .nav-inner { gap: .75rem }
+        .nav-links {
+          display: grid; flex: 1; align-items: stretch;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        }
+        .nav-links a { white-space: normal; padding: .32rem .4rem; text-align: center }
+      }
+      @media (min-width: 681px) { .contact .mobile-email { display: none } }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto }
+        * { transition: none }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip" href="#projects">Skip to projects</a>
+    <nav aria-label="Main">
+      <div class="nav-inner">
+        <a class="wordmark" href="#top" aria-label="Moses Rahnama, home">MR<span>.</span></a>
+        <div class="nav-links">
+          <a href="#projects">Projects</a>
+          <a href="#research">Academic Research</a>
+          <a href="#media">Media</a>
+          <a href="#repos">Repositories</a>
+        </div>
+        <a class="email" href="mailto:moses.rahnama@gmail.com"><span>moses.rahnama@gmail.com</span><span>Email</span></a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-art" aria-hidden="true"><canvas width="1600" height="980"></canvas></div>
+        <div class="hero-copy">
+          <div class="eyebrow">New York, NY</div>
+          <h1>Moses Rahnama</h1>
+          <p class="tagline">Markets research &amp; formal methods</p>
+          <p class="intro">Moses Rahnama spent twelve years researching energy and private markets at Energy Aspects, Millennium, DRW and Preqin. He co-founded Mina Analytics. His research is on automated proofs and reasoning in language models.</p>
+          <div class="contact" role="group" aria-label="Profiles">
+            <a class="mobile-email" href="mailto:moses.rahnama@gmail.com">moses.rahnama@gmail.com</a>
+            <a
+            class="svc-linkedin"
+            href="https://www.linkedin.com/in/moses-rahnama/"
+            data-goatcounter-click="out:www.linkedin.com/in/moses-rahnama"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+          <a
+            class="svc-github"
+            href="https://github.com/MosesRahnama"
+            data-goatcounter-click="out:github.com/MosesRahnama"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+          <a
+            class="svc-arxiv"
+            href="https://arxiv.org/search/?searchtype=author&amp;query=Rahnama%2C+Moses"
+            data-goatcounter-click="out:arxiv.org/search/?searchtype=author&amp;query=Rahnama%2C+Moses"
+            target="_blank"
+            rel="noopener"
+            >arXiv</a
+          >
+          <a
+            class="svc-ssrn"
+            href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7037939"
+            data-goatcounter-click="out:papers.ssrn.com/sol3/papers.cfm?abstract_id=7037939"
+            target="_blank"
+            rel="noopener"
+            >SSRN</a
+          >
+          <a
+            class="svc-scholar"
+            href="https://scholar.google.com/citations?user=bRBM708AAAAJ"
+            data-goatcounter-click="out:scholar.google.com/citations?user=bRBM708AAAAJ"
+            target="_blank"
+            rel="noopener"
+             aria-label="Google Scholar">Scholar</a
+          >
+          </div>
+        </div>
+      </div>
+      <p class="eyebrow latest-label">Open problems solved</p>
+      <p class="solved-note">Both problems come from the list of open problems of the conference on Rewriting Techniques and Applications, known as RTA.</p>
+      <section class="solved" id="open-problems" aria-label="Open problems solved">
+        <article>
+          <div class="meta"><span>Introduced in 1991</span><span>Pierre Lescanne</span></div>
+          <h2><a class="solved-title" href="https://zenodo.org/records/25742021" data-goatcounter-click="out:zenodo.org/records/25742021" target="_blank" rel="noopener">We solve RTA open problem 28 after 35 years</a></h2>
+          <p>An exponential interpretation gives every string a number, computed with sums, products and powers. If each rewrite step lowers that number, the process stops. No algorithm can decide whether two given string rewriting rules have a common exponential interpretation.</p>
+          <div class="actions">
+            <a class="btn" href="https://zenodo.org/records/25742021" data-goatcounter-click="out:zenodo.org/records/25742021" target="_blank" rel="noopener">Read paper<span class="sr-only"> for Orientation by Matrix Interpretations Is Undecidable</span></a>
+            <a class="btn" href="https://github.com/MosesRahnama/Observation-Boundary-Program/blob/main/7.MATRIX_INTERPRETATIONS_CLAIM_INDEX.md" data-goatcounter-click="out:github.com/MosesRahnama/Observation-Boundary-Program/blob/main/7.MATRIX_INTERPRETATIONS_CLAIM_INDEX.md" target="_blank" rel="noopener">Lean results<span class="sr-only"> for Orientation by Matrix Interpretations Is Undecidable</span></a>
+            <a class="btn" href="#matrix-interpretations">Details and related papers<span class="sr-only"> for Orientation by Matrix Interpretations Is Undecidable</span></a>
+          </div>
+        </article>
+        <article>
+          <div class="meta"><span>Introduced in 1989</span><span>Mizuhito Ogawa and Satoshi Ono</span></div>
+          <h2><a class="solved-title" href="https://zenodo.org/records/25886957" data-goatcounter-click="out:zenodo.org/records/25886957" target="_blank" rel="noopener">We solve RTA open problem 79 after 37 years</a></h2>
+          <p>A normal form is a final result that no rule can change. The problem asks if rewrite rules without overlaps, even over infinite trees, give every expression at most one normal form. Four such rules take <span class="m"><i>f</i>(<i>a</i>, <i>a</i>)</span> to both <span class="m">0</span> and <span class="m">1</span>, so the answer is negative.</p>
+          <div class="actions">
+            <a class="btn" href="https://zenodo.org/records/25886957" data-goatcounter-click="out:zenodo.org/records/25886957" target="_blank" rel="noopener">Read paper<span class="sr-only"> for A negative answer to RTA Problem 79</span></a>
+            <a class="btn" href="https://github.com/MosesRahnama/Observation-Boundary-Program/blob/main/10.RTA_79_CLAIM_INDEX.md" data-goatcounter-click="out:github.com/MosesRahnama/Observation-Boundary-Program/blob/main/10.RTA_79_CLAIM_INDEX.md" target="_blank" rel="noopener">Lean results<span class="sr-only"> for A negative answer to RTA Problem 79</span></a>
+            <a class="btn" href="#rta79-answer">Details<span class="sr-only"> for A negative answer to RTA Problem 79</span></a>
+          </div>
+        </article>
+      </section>
+      <p class="eyebrow latest-label">Latest in the media</p>
+      <section class="latest-media" aria-labelledby="latest-media-title">
+        <div>
+          <div class="meta">
+            <span>Interview in Primary</span>
+            <time datetime="2026-12-11">11 December 2026</time>
+          </div>
+          <h2 id="latest-media-title"><a href="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" data-goatcounter-click="out:theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" target="_blank" rel="noopener">Duplicated data in recursive code can blind standard automated proofs of program termination</a></h2>
+          <p>When recursive software duplicates data during countdown loops, proof assistants can suffer an informational collision that conceals whether the program will ever finish.</p>
+        </div>
+        <figure>
+          <blockquote cite="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination">“a decoder returns one value per observation, and two states in one fiber with different target values make every decoder wrong on one of them.”</blockquote>
+          <figcaption>
+            <strong>Moses Rahnama</strong>
+            <a class="btn" href="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" data-goatcounter-click="out:theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" target="_blank" rel="noopener">Read on Primary</a>
+          </figcaption>
+        </figure>
+      </section>
+    </header>
+
+    <main>
+      <section id="projects">
+        <div class="section-head">
+          <h2>Selected projects</h2>
+        </div>
+
+        <div class="grid">
+          <div class="card pro">
+            <div class="meta"><span>Real estate</span><span>From 2023 · Co-founder &amp; CEO</span></div>
+            <h3>
+              <a
+                href="https://minaanalytics.com/"
+                data-goatcounter-click="out:minaanalytics.com"
+                target="_blank"
+                rel="noopener"
+                >Mina Analytics Real Estate Model</a
+              >
+            </h3>
+            <p>
+              Moses co-founded Mina Analytics with Professor Charles Calomiris and led the research program. Mina’s Real Estate Model (REM) estimates the revenue contribution of amenities and green certifications, controlling for building characteristics and location. It is live with 52 amenities and 69,219 commercial buildings in California and Florida.
+            </p>
+            <p>
+              Moses built the system that extracts building features from unstructured sources. It covers about three times as many features as the largest commercial vendor. Charles Calomiris and Jeremy Wu wrote the methodology notes and market briefs.
+            </p>
+            <div class="stats">
+              <div class="stat">
+                <span class="num">52</span
+                ><span class="lbl">amenities in the live product</span>
+              </div>
+              <div class="stat">
+                <span class="num">10,000+</span
+                ><span class="lbl">candidate variables</span>
+              </div>
+              <div class="stat">
+                <span class="num">3×</span
+                ><span class="lbl">vendor feature coverage</span>
+              </div>
+            </div>
+            <details class="methods"><summary>Methods and tools</summary>
+              <p>REM controls for hundreds of structural and location variables to estimate the contribution of each feature to building revenue.</p>
+              <div class="chips">
+              <span class="chip">Python</span><span class="chip">AWS</span
+              ><span class="chip">NLP Extraction</span>
+              <span class="chip">Forward Selection</span
+              ><span class="chip">Cross-Validation</span>
+            </div></details>
+            <div class="actions">
+              <a
+                class="btn primary"
+                href="https://minaanalytics.com/"
+                data-goatcounter-click="out:minaanalytics.com"
+                target="_blank"
+                rel="noopener"
+                >Open the live product</a
+              >
+            </div>
+            <details class="paper-drawer">
+              <summary>Mina research (6 PDFs)</summary>
+              <ul class="paper-list">
+                <li class="paper-item">
+                  <div>
+                    <h4>Company primer</h4>
+                    <p>July 2025 briefing on Mina and the Real Estate Model.</p>
+                  </div>
+                  <a
+                    class="btn"
+                    href="assets/mina/mina-primer-july-2025.pdf"
+                    target="_blank"
+                    rel="noopener"
+                    >PDF</a
+                  >
+                </li>
+                <li class="paper-item">
+                  <div>
+                    <h4>REM Part 1. Model introduction</h4>
+                    <p>The scope of REM and the six findings the model produces.</p>
+                  </div>
+                  <a
+                    class="btn"
+                    href="assets/mina/rem-part-1-intro.pdf"
+                    target="_blank"
+                    rel="noopener"
+                    >PDF</a
+                  >
+                </li>
+                <li class="paper-item">
+                  <div>
+                    <h4>REM Part 2. Building the dataset</h4>
+                    <p>
+                      The extraction of building-level features from
+                      unstructured sources.
+                    </p>
+                  </div>
+                  <a
+                    class="btn"
+                    href="assets/mina/rem-part-2-dataset.pdf"
+                    target="_blank"
+                    rel="noopener"
+                    >PDF</a
+                  >
+                </li>
+                <li class="paper-item">
+                  <div>
+                    <h4>REM Part 3. Coverage and parsimony</h4>
+                    <p>
+                      Variable selection: enough coverage to measure effects
+                      without overfitting.
+                    </p>
+                  </div>
+                  <a
+                    class="btn"
+                    href="assets/mina/rem-part-3-coverage.pdf"
+                    target="_blank"
+                    rel="noopener"
+                    >PDF</a
+                  >
+                </li>
+                <li class="paper-item">
+                  <div>
+                    <h4>Garage parking, Florida and California</h4>
+                    <p>
+                      The effect of a garage on building revenue, with location
+                      and structure held fixed.
+                    </p>
+                  </div>
+                  <a
+                    class="btn"
+                    href="assets/mina/garage-parking-fl-ca.pdf"
+                    target="_blank"
+                    rel="noopener"
+                    >PDF</a
+                  >
+                </li>
+                <li class="paper-item">
+                  <div>
+                    <h4>Green buildings, Florida and California</h4>
+                    <p>
+                      LEED and Energy Star rent effects in Florida and
+                      California.
+                    </p>
+                  </div>
+                  <a
+                    class="btn"
+                    href="assets/mina/green-buildings-fl-ca.pdf"
+                    target="_blank"
+                    rel="noopener"
+                    >PDF</a
+                  >
+                </li>
+              </ul>
+            </details>
+          </div>
+
+          <div class="card pro">
+            <div class="meta"><span>Private markets</span><span>2026</span></div>
+            <h3>
+              <a
+                href="https://alts.minaanalytics.com/terminal/#industry"
+                data-goatcounter-click="out:alts.minaanalytics.com/terminal/#industry"
+                target="_blank"
+                rel="noopener"
+                >Alts Cortex Terminal</a
+              >
+            </h3>
+            <p>
+              <a href="https://alts.minaanalytics.com/terminal/#industry" data-goatcounter-click="out:alts.minaanalytics.com/terminal/#industry" target="_blank" rel="noopener">Alts Cortex</a> extracts fund performance data from 442 reports with 40,788 pages. Two AI models each read every page. Python checks compare their figures with the source text. Each observation links to the passage that supports it.
+            </p>
+            <p>
+              The platform uses Temporal and DuckDB to reconcile discrepancies. It calculates annualized returns (XIRR) and Kaplan-Schoar public market equivalents. It also prices secondary interests relative to net asset value.
+            </p>
+            <div class="stats">
+              <div class="stat">
+                <span class="num">442</span
+                ><span class="lbl">source PDFs · 40,788 pages</span>
+              </div>
+              <div class="stat">
+                <span class="num">7,221</span
+                ><span class="lbl">sourced observations</span>
+              </div>
+              <div class="stat">
+                <span class="num">12 / 12</span
+                ><span class="lbl">defect families caught</span>
+              </div>
+            </div>
+            <details class="methods"><summary>Methods and tools</summary>
+              <p>A third model rules on every difference between the first two. Verbatim text matches link each value to its source. The Cortex proof graph checks corrections to inconsistent figures.</p>
+              <div class="chips">
+              <span class="chip">Python</span><span class="chip">DuckDB</span
+              ><span class="chip">SQL</span>
+              <span class="chip">Kaplan-Schoar PME</span
+              ><span class="chip">Direct Alpha</span
+              ><span class="chip">XIRR</span>
+              <span class="chip">TVPI / DPI / RVPI</span
+              ><span class="chip">Star Schema</span>
+            </div></details>
+            <div class="actions">
+              <a
+                class="btn primary"
+                href="https://alts.minaanalytics.com/terminal/#industry"
+                data-goatcounter-click="out:alts.minaanalytics.com/terminal/#industry"
+                target="_blank"
+                rel="noopener"
+                >Open the live platform</a
+              >
+              <a
+                class="btn"
+                href="assets/Alts-Cortex-Product-and-System-Overview.pdf"
+                data-goatcounter-click="dl:alts-system-overview"
+                target="_blank"
+                rel="noopener"
+                >System overview (PDF)</a
+              >
+            </div>
+          </div>
+
+          <div class="card pro">
+            <div class="meta"><span>Energy markets</span><span>2020 · Updated 2026</span></div>
+            <h3>
+              <a
+                href="https://mosesrahnama.github.io/regional-jet-fuel-arbitrage/"
+                data-goatcounter-click="out:mosesrahnama.github.io/regional-jet-fuel-arbitrage"
+                target="_blank"
+                rel="noopener"
+                >Regional jet-fuel arbitrage</a
+              >
+            </h3>
+            <p>
+              Moses developed the model during the 2020 collapse in air travel and rebuilt it in 2026. It estimates fair value for regional jet-fuel spreads from the inventory and refinery data available each week. Flight data give a four-day lead on official demand figures.
+            </p>
+            <p>
+              Three West Coast spreads returned 43.4 cents per gallon a year in a walk-forward test, before trading costs. Historical bid-ask spreads and market depth are needed to estimate executable returns.
+            </p>
+            <div class="stats">
+              <div class="stat">
+                <span class="num">2.29</span
+                ><span class="lbl">Sharpe · West Coast book, before costs</span>
+              </div>
+              <div class="stat">
+                <span class="num">43.4</span
+                ><span class="lbl">¢/gal per year, before costs</span>
+              </div>
+              <div class="stat">
+                <span class="num">163</span
+                ><span class="lbl">weeks tested, 2017 to Feb 2020</span>
+              </div>
+            </div>
+            <details class="methods"><summary>Methods and tools</summary>
+              <p>Jet fuel demand fell 80% in a few weeks in 2020. Four research notebooks use transport costs to interpret price differences between Los Angeles and the Gulf Coast. They test trades at times when spreads diverge from estimated fair value.</p>
+              <div class="chips">
+              <span class="chip">Python</span><span class="chip">statsmodels</span
+              ><span class="chip">ADF / KPSS</span>
+              <span class="chip">PCA</span><span class="chip">Benjamini-Hochberg FDR</span
+              ><span class="chip">Walk-forward backtest</span>
+              <span class="chip">OpenSky</span><span class="chip">EIA</span
+              ><span class="chip">Bloomberg</span>
+            </div></details>
+            <div class="actions">
+              <a
+                class="btn primary"
+                href="https://mosesrahnama.github.io/regional-jet-fuel-arbitrage/"
+                data-goatcounter-click="out:mosesrahnama.github.io/regional-jet-fuel-arbitrage"
+                target="_blank"
+                rel="noopener"
+                >Open the dashboard</a
+              >
+              <a
+                class="btn"
+                href="https://github.com/MosesRahnama/regional-jet-fuel-arbitrage"
+                data-goatcounter-click="out:github.com/MosesRahnama/regional-jet-fuel-arbitrage"
+                target="_blank"
+                rel="noopener"
+                >View repository</a
+              >
+            </div>
+          </div>
+
+          <div class="card pro">
+            <div class="meta"><span>Equity research</span><span>2019</span></div>
+            <h3>
+              <a
+                href="assets/Moses-Rahnama-S-Oil-Short-Pitch-2019.pdf"
+                target="_blank"
+                rel="noopener"
+                >S-Oil (010950 KS) short thesis</a
+              >
+            </h3>
+            <p>
+              Moses argued in 2019 that the market overstated the benefit to a Korean refiner of IMO 2020, the International Maritime Organization’s limit on sulfur in ship fuel. Bunker sales, crude quality spreads, inventories and maintenance schedules informed a $6.80 per barrel margin estimate against consensus of $7.90.
+            </p>
+            <p>
+              Separate forecasts for refining, aromatics and lubricants implied a target of ₩69,191. Measured from the 27 December 2019 close of ₩96,100, the short returned about 21% by 31 January 2020 and 31% by 28 February.
+            </p>
+            <div class="stats">
+              <div class="stat">
+                <span class="num">13%</span
+                ><span class="lbl">below-consensus EBITDA call</span>
+              </div>
+              <div class="stat">
+                <span class="num">31%</span
+                ><span class="lbl">short return by end-Feb</span>
+              </div>
+              <div class="stat">
+                <span class="num">3</span
+                ><span class="lbl">segments modeled</span>
+              </div>
+            </div>
+            <details class="methods"><summary>Methods and tools</summary>
+              <p>Each segment forecast is valued with an EV/EBITDA multiple. In the chemicals business, a change of five percentage points in paraxylene utilization moved estimated 2020 earnings per share by about 3%.</p>
+              <div class="chips">
+              <span class="chip">Valuation</span
+              ><span class="chip">EV/EBITDA</span
+              ><span class="chip">Scenario Analysis</span>
+              <span class="chip">Refining Margins</span>
+            </div></details>
+            <div class="actions">
+              <a
+                class="btn"
+                href="assets/Moses-Rahnama-S-Oil-Short-Pitch-2019.pdf"
+                target="_blank"
+                rel="noopener"
+                >Read the pitch (PDF)</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="research" aria-labelledby="research-title">
+        <div class="section-head">
+          <h2 id="research-title">Academic Research</h2>
+          <p>Ten papers on termination and confluence in term rewriting, on the information that a proof uses, and on proofs written by language models. Four of them answer open questions from 1989, 1991, 2003 and 2009. Lean 4 proofs cover the main theorems.</p>
+        </div>
+        <ul class="papers">
+          <li class="paper" id="matrix-interpretations">
+            <div class="paper-meta">
+              <span class="badge zenodo">Zenodo</span>
+              <span>December 2026</span>
+              <span class="identifier">10.5281/zenodo.25742021</span>
+            </div>
+            <div class="paper-body">
+              <h3><a class="paper-title" href="https://zenodo.org/records/25742021" data-goatcounter-click="out:zenodo.org/records/25742021" target="_blank" rel="noopener">Orientation by Matrix Interpretations Is Undecidable</a></h3>
+              <blockquote><p class="paper-blurb"><strong>We solve RTA open problem 28 after 35 years</strong></p></blockquote>
+              <p>Pierre Lescanne posed the problem in 1991. Even for two string rewriting rules known to terminate together, no algorithm can decide whether a single exponential interpretation makes both rules decrease.</p>
+              <p>A matrix interpretation over the natural numbers assigns a vector to each term. It orients a rewrite rule if applying the rule always lowers the first coordinate without increasing any other. For example, if every rule meets this condition and the first coordinate starts at 12, the run takes at most 12 steps.</p>
+              <p class="formula"><span class="m">[<i>f</i>](<i>x</i><sub>1</sub>, …, <i>x</i><sub><i>n</i></sub>) =</span> <span class="m"><i>M</i><sub>1</sub><i>x</i><sub>1</sub> + ⋯ + <i>M</i><sub><i>n</i></sub><i>x</i><sub><i>n</i></sub> + <i>c</i></span></p>
+              <p>Each matrix <span class="m"><i>M</i><sub><i>i</i></sub></span> multiplies the vector <span class="m"><i>x</i><sub><i>i</i></sub></span> of one input to <span class="m"><i>f</i></span>. The vector <span class="m"><i>c</i></span> is constant. Even for a single term rewrite rule, no algorithm can always decide whether a monotone matrix interpretation of this form orients the rule. This holds for every fixed positive dimension and even when the proof may use any finite dimension.</p>
+              <details>
+                <summary><span>Further results</span><span>Hide details</span><span class="sr-only"> for Orientation by Matrix Interpretations Is Undecidable</span></summary>
+                <p>The proof of Problem 28 constructs two string rewriting rules from a polynomial equation. A common exponential interpretation exists if and only if the equation has a solution in positive integers. The existence of an exponential interpretation is decidable for one string rule and undecidable for one term rule.</p>
+                <p>For matrices of arbitrary dimension, the proof encodes a queue machine in a single rule. Some finite dimension works if and only if the machine reaches a designated state. The main Lean 4 proof of this result starts from the halting problem. The Lean 4 proofs of the answer to Problem 28 use Freer’s formalization of machine acceptance by polynomial equations.</p>
+              </details>
+            </div>
+            <div class="paper-actions">
+              <a class="paper-link" href="https://zenodo.org/records/25742021" data-goatcounter-click="out:zenodo.org/records/25742021" target="_blank" rel="noopener">Read paper<span class="sr-only"> for Orientation by Matrix Interpretations Is Undecidable</span></a>
+              <a class="paper-link" href="https://hal.science/hal-05923984" data-goatcounter-click="out:hal.science/hal-05923984" target="_blank" rel="noopener">HAL<span class="sr-only"> for Orientation by Matrix Interpretations Is Undecidable</span></a>
+              <a class="paper-link" href="https://github.com/MosesRahnama/Observation-Boundary-Program/blob/main/7.MATRIX_INTERPRETATIONS_CLAIM_INDEX.md" data-goatcounter-click="out:github.com/MosesRahnama/Observation-Boundary-Program/blob/main/7.MATRIX_INTERPRETATIONS_CLAIM_INDEX.md" target="_blank" rel="noopener">Lean results<span class="sr-only"> for Orientation by Matrix Interpretations Is Undecidable</span></a>
+            </div>
+              <div class="related" id="related-papers" role="group" aria-labelledby="related-papers-title">
+                <h4 id="related-papers-title">Related publications</h4>
+                <div class="related-paper" id="matrix-hierarchy">
+                  <div class="related-meta"><span class="badge zenodo">Zenodo</span><span>December 2026</span><span class="identifier">10.5281/zenodo.25835233</span></div>
+                  <h5><a class="paper-title" href="https://zenodo.org/records/25835233" data-goatcounter-click="out:zenodo.org/records/25835233" target="_blank" rel="noopener">Inhabited and Decidable Levels of the Matrix Termination Hierarchy</a></h5>
+                  <p class="paper-blurb"><strong>We answer two questions of Gebhardt and Waldmann after 17 years</strong></p>
+                  <p>A weighted automaton assigns a weight to every string. A termination proof can use several automata one after another. Each automaton removes the rules that always lower the weight, and no remaining rule may raise it. In 2009 Gebhardt and Waldmann sorted these proofs into levels by the number <span class="m"><i>d</i></span> of states per automaton and the number <span class="m"><i>s</i></span> of steps. They asked for a classification of the levels by two properties. A level is inhabited if a single system needs both <span class="m"><i>d</i></span> states and <span class="m"><i>s</i></span> steps. It is decidable if an algorithm can test membership.</p>
+                  <p>For all <span class="m"><i>d</i> ≥ 2</span> and <span class="m"><i>s</i> ≥ 1</span>, a system of <span class="m">4<i>d</i> + 2<i>s</i> − 5</span> rules has a proof with <span class="m"><i>d</i></span> states and <span class="m"><i>s</i></span> steps, and no proof uses fewer states or fewer steps. With natural numbers as weights, no algorithm decides membership at any of these levels. With one state, linear programming decides it. Lean 4 checks the constructions, the lower bounds and the computable reductions.</p>
+                  <div class="related-actions">
+                    <a class="paper-link" href="https://zenodo.org/records/25835233" data-goatcounter-click="out:zenodo.org/records/25835233" target="_blank" rel="noopener">Read paper<span class="sr-only"> for Inhabited and Decidable Levels of the Matrix Termination Hierarchy</span></a>
+                    <a class="paper-link" href="https://hal.science/hal-05928829" data-goatcounter-click="out:hal.science/hal-05928829" target="_blank" rel="noopener">HAL<span class="sr-only"> for Inhabited and Decidable Levels of the Matrix Termination Hierarchy</span></a>
+                    <a class="paper-link" href="https://github.com/MosesRahnama/Observation-Boundary-Program/blob/main/8.MATRIX_HIERARCHY_CLAIM_INDEX.md" data-goatcounter-click="out:github.com/MosesRahnama/Observation-Boundary-Program/blob/main/8.MATRIX_HIERARCHY_CLAIM_INDEX.md" target="_blank" rel="noopener">Lean results<span class="sr-only"> for Inhabited and Decidable Levels of the Matrix Termination Hierarchy</span></a>
+                  </div>
+                </div>
+                <div class="related-paper" id="match-bounds">
+                  <div class="related-meta"><span class="badge zenodo">Zenodo</span><span>January 2027</span><span class="identifier">10.5281/zenodo.25883865</span></div>
+                  <h5><a class="paper-title" href="https://zenodo.org/records/25883865" data-goatcounter-click="out:zenodo.org/records/25883865" target="_blank" rel="noopener">Match-Boundedness of String Rewriting Systems Is Undecidable</a></h5>
+                  <p class="paper-blurb"><strong>We answer a question of Geser, Hofbauer and Waldmann after 23 years</strong></p>
+                  <p>Match bounds prove termination with a height for every letter. All heights start at zero. Each rewrite step gives every new letter one plus the least height among the letters it replaces. A system is match-bounded if a single bound holds for every letter reached from every starting string. In 2003 Geser, Hofbauer and Waldmann asked for an algorithm that decides this property.</p>
+                  <p>No such algorithm exists. The proof assigns one rewrite rule to each Wang tile, a square with a color on each side. The system of a finite tile set is match-bounded if and only if the tiles cannot cover the plane with matching colors. Berger proved that no algorithm decides this tiling problem. With the cited theorems as hypotheses, Lean 4 checks all numbered results except one corollary on term rewriting.</p>
+                  <div class="related-actions">
+                    <a class="paper-link" href="https://zenodo.org/records/25883865" data-goatcounter-click="out:zenodo.org/records/25883865" target="_blank" rel="noopener">Read paper<span class="sr-only"> for Match-Boundedness of String Rewriting Systems Is Undecidable</span></a>
+                    <a class="paper-link" href="https://hal.science/hal-05928828" data-goatcounter-click="out:hal.science/hal-05928828" target="_blank" rel="noopener">HAL<span class="sr-only"> for Match-Boundedness of String Rewriting Systems Is Undecidable</span></a>
+                    <a class="paper-link" href="https://github.com/MosesRahnama/Observation-Boundary-Program/blob/main/9.MATCH_BOUNDS_CLAIM_INDEX.md" data-goatcounter-click="out:github.com/MosesRahnama/Observation-Boundary-Program/blob/main/9.MATCH_BOUNDS_CLAIM_INDEX.md" target="_blank" rel="noopener">Lean results<span class="sr-only"> for Match-Boundedness of String Rewriting Systems Is Undecidable</span></a>
+                  </div>
+                </div>
+              </div>
+          </li>
+          <li class="paper" id="rta79-answer">
+            <div class="paper-meta">
+              <span class="badge zenodo">Zenodo</span>
+              <span>January 2027</span>
+              <span class="identifier">10.5281/zenodo.25886957</span>
+            </div>
+            <div class="paper-body">
+              <h3><a class="paper-title" href="https://zenodo.org/records/25886957" data-goatcounter-click="out:zenodo.org/records/25886957" target="_blank" rel="noopener">A negative answer to RTA Problem 79: Two normal forms without overlaps over infinite trees</a></h3>
+              <blockquote><p class="paper-blurb"><strong>We solve RTA open problem 79 after 37 years</strong></p></blockquote>
+              <p>Mizuhito Ogawa and Satoshi Ono introduced the problem in 1989, and it has been on the RTA list since 1995. It asks if a term rewriting system has unique normal forms whenever its rules have no overlap under unification with infinite terms. A normal form is a term that no rule can change. Four rules give a negative answer.</p>
+              <p class="formula"><span class="m"><i>D</i>(<i>x</i>, <i>x</i>) → 1,</span>&emsp; <span class="m"><i>D</i>(0, 1) → 0,</span>&emsp; <span class="m"><i>f</i>(<i>x</i>, <i>y</i>) → <i>D</i>(<i>x</i>, <i>f</i>(<i>y</i>, <i>x</i>)),</span>&emsp; <span class="m"><i>a</i> → <i>f</i>(0, <i>a</i>)</span></p>
+              <p>No rule starts with <span class="m">0</span> or <span class="m">1</span>, and the left sides <span class="m"><i>D</i>(<i>x</i>, <i>x</i>)</span> and <span class="m"><i>D</i>(0, 1)</span> agree only if one tree equals both <span class="m">0</span> and <span class="m">1</span>. Thus the rules have no overlap. The term <span class="m"><i>f</i>(<i>a</i>, <i>a</i>)</span> holds two copies of <span class="m"><i>a</i></span>, and <span class="m"><i>a</i></span> reduces to <span class="m">0</span>. Reducing the first copy leads to <span class="m">0</span>, and reducing the second copy leads to <span class="m">1</span>.</p>
+              <p class="formula"><span class="m">0 ←<sup>5</sup>&ensp;<i>f</i>(0, <i>a</i>) ←<sup>6</sup>&ensp;<i>f</i>(<i>a</i>, <i>a</i>)</span> <span class="m">→<sup>6</sup>&ensp;<i>f</i>(<i>a</i>, 0) →<sup>3</sup>&ensp;1</span></p>
+              <p>The numbers count rewrite steps, eleven to <span class="m">0</span> and nine to <span class="m">1</span>. Since <span class="m">0</span> and <span class="m">1</span> are normal forms, <span class="m"><i>f</i>(<i>a</i>, <i>a</i>)</span> has two of them.</p>
+              <details>
+                <summary><span>Further results</span><span>Hide details</span><span class="sr-only"> for A negative answer to RTA Problem 79</span></summary>
+                <p>Five instances of the rules without variables connect <span class="m">0</span> and <span class="m">1</span>, and no smaller set does. A second system has only two rules. For any two terms, some term reduces to both, even over one binary symbol and one constant. Lean 4 checks the counterexamples and the stated path lengths.</p>
+              </details>
+            </div>
+            <div class="paper-actions">
+              <a class="paper-link" href="https://zenodo.org/records/25886957" data-goatcounter-click="out:zenodo.org/records/25886957" target="_blank" rel="noopener">Read paper<span class="sr-only"> for A negative answer to RTA Problem 79</span></a>
+              <a class="paper-link" href="https://hal.science/hal-05928827" data-goatcounter-click="out:hal.science/hal-05928827" target="_blank" rel="noopener">HAL<span class="sr-only"> for A negative answer to RTA Problem 79</span></a>
+              <a class="paper-link" href="https://github.com/MosesRahnama/Observation-Boundary-Program/blob/main/10.RTA_79_CLAIM_INDEX.md" data-goatcounter-click="out:github.com/MosesRahnama/Observation-Boundary-Program/blob/main/10.RTA_79_CLAIM_INDEX.md" target="_blank" rel="noopener">Lean results<span class="sr-only"> for A negative answer to RTA Problem 79</span></a>
+            </div>
+          </li>
+          <li class="paper" id="rta79">
+            <div class="paper-meta">
+              <span class="badge arxiv">arXiv</span>
+              <span>October 2026</span>
+              <span class="identifier">2611.37976v1</span>
+            </div>
+            <div class="paper-body">
+              <h3><a class="paper-title" href="https://arxiv.org/abs/2611.37976v1" data-goatcounter-click="out:arxiv.org/abs/2611.37976v1" target="_blank" rel="noopener">A counterexample to Lemma 64 of the Kahrs and Smith proof for RTA-79</a></h3>
+              <p class="paper-blurb">RTA-79 is Problem 79 on the list of open problems of the conference on Rewriting Techniques and Applications. It is the conjecture that a term rewriting system has unique normal forms if its rules do not overlap under unification with infinite terms. <a href="https://doi.org/10.4230/LIPIcs.FSCD.2016.22" data-goatcounter-click="out:doi.org/10.4230/LIPIcs.FSCD.2016.22" target="_blank" rel="noopener">Kahrs and Smith</a> published a proof in 2016. This paper gives a counterexample to Lemma 64 of that proof.</p>
+              <p class="formula"><span class="m"><i>d</i>(<i>x</i>) → <i>x</i>,</span>&emsp; <span class="m"><i>A</i> = {<i>c</i>, <i>d</i>(<i>c</i>), <i>d</i>(<i>d</i>(<i>c</i>))}</span></p>
+              <p>One rule and three terms are enough. On <span class="m"><i>A</i></span>, the consistency invariant <span class="m">⇓<sub><i>A</i></sub></span> of the 2016 proof relates all nine ordered pairs of terms. A proof graph is a forest of parent edges, and it represents a pair if the parent paths of the two terms meet. Lemma 64 states that every complete targeted proof graph on <span class="m"><i>A</i></span> represents all of <span class="m">⇓<sub><i>A</i></sub></span>. The graph with the single parent edge <span class="m"><i>d</i>(<i>c</i>) ↦ <i>d</i>(<i>d</i>(<i>c</i>))</span> is targeted, and it is complete because each of the other eight possible edges breaks a condition on proof graphs. Its classes are <span class="m">{<i>c</i>}</span> and <span class="m">{<i>d</i>(<i>c</i>), <i>d</i>(<i>d</i>(<i>c</i>))}</span>. Since the graph leaves out <span class="m"><i>d</i>(<i>c</i>) ⇓<sub><i>A</i></sub> <i>c</i></span>, Lemma 64 is false as stated.</p>
+              <details>
+                <summary><span>Further results</span><span>Hide details</span><span class="sr-only"> for A counterexample to Lemma 64 of the Kahrs and Smith proof for RTA-79</span></summary>
+                <p>The induction in the 2016 proof returns to the pair it started from, <span class="m"><i>c</i></span> and <span class="m"><i>d</i>(<i>c</i>)</span>. A different choice of parent edges repairs the example, since the chain <span class="m"><i>d</i>(<i>d</i>(<i>c</i>)) → <i>d</i>(<i>c</i>) → <i>c</i></span> represents all nine pairs. The 2016 paper proves Lemma 65, Theorem 66, Corollary 67 and Theorems 68 and 69 from Lemma 64, so its solution fails. A later paper gives RTA-79 <a href="#rta79-answer">a negative answer</a>. A single Lean 4 file checks the counterexample to Lemma 64 without Mathlib.</p>
+              </details>
+            </div>
+            <div class="paper-actions">
+              <a class="paper-link" href="https://arxiv.org/abs/2611.37976v1" data-goatcounter-click="out:arxiv.org/abs/2611.37976v1" target="_blank" rel="noopener">Read paper</a>
+              <a class="paper-link" href="https://github.com/MosesRahnama/RTA-79-Proof-Counterexample" data-goatcounter-click="out:github.com/MosesRahnama/RTA-79-Proof-Counterexample" target="_blank" rel="noopener">Lean results</a>
+            </div>
+          </li>
+          <li class="paper" id="orientation">
+            <div class="paper-meta">
+              <span class="badge arxiv">arXiv</span>
+              <span>September 2026 · v12</span>
+              <span class="identifier">2512.00081</span>
+            </div>
+            <div class="paper-body">
+              <h3><a class="paper-title" href="https://arxiv.org/abs/2512.00081" data-goatcounter-click="out:arxiv.org/abs/2512.00081" target="_blank" rel="noopener">The Orientation Boundary for Step-Duplicating Recursors: A Machine-Checked Structural Theory of Termination Proofs</a></h3>
+              <p class="paper-blurb">A standard termination proof assigns a natural number to every term, called its measure, and shows that each rewrite step lowers the measure. Recursion can copy an argument at every step, so the measure can rise while the counter falls. The paper characterizes the measures that still decrease.</p>
+              <p class="formula"><span class="m">recur(<i>b</i>, <i>s</i>, succ(<i>n</i>)) →</span> <span class="m">wrap(<i>s</i>, recur(<i>b</i>, <i>s</i>, <i>n</i>))</span></p>
+              <p>The argument <span class="m"><i>s</i></span> occurs once on the left and twice on the right. Let <span class="m"><i>c</i></span> be the counter and <span class="m"><i>p</i></span> the total size of the copies of <span class="m"><i>s</i></span>. A step at the root takes <span class="m">(<i>c</i> + 1, <i>p</i>)</span> to <span class="m">(<i>c</i>, <i>p</i> + <i>L</i>)</span>, with <span class="m"><i>L</i> ≥ 1</span> the size of the new copy. Let <span class="m"><i>m</i>(<i>c</i>, <i>p</i>)</span> be built from <span class="m"><i>c</i></span>, <span class="m"><i>p</i></span> and natural constants by sums, products, maxima and natural multiples. The main theorem proves that <span class="m"><i>m</i></span> decreases at every such step if and only if <span class="m"><i>m</i></span> is constant in <span class="m"><i>p</i></span> and <span class="m"><i>m</i>(<i>c</i>, <i>p</i>) &lt; <i>m</i>(<i>c</i> + 1, <i>p</i>)</span> for all <span class="m"><i>c</i></span> and <span class="m"><i>p</i></span>. By induction on the expression, <span class="m"><i>m</i></span> at a fixed counter is constant or unbounded in <span class="m"><i>p</i></span>, and an unbounded <span class="m"><i>m</i></span> fails at a large enough copy.</p>
+              <details>
+                <summary><span>Further results</span><span>Hide details</span><span class="sr-only"> for The Orientation Boundary for Step-Duplicating Recursors: A Machine-Checked Structural Theory of Termination Proofs</span></summary>
+                <p>A second theorem covers measures of any form. If <span class="m"><i>M</i>(wrap(<i>x</i>, <i>y</i>)) ≥ <i>M</i>(<i>x</i>) + <i>M</i>(<i>y</i>)</span> for all <span class="m"><i>x</i></span> and <span class="m"><i>y</i></span>, and one successor on the counter raises <span class="m"><i>M</i></span> by at most a constant, then some instance of the rule fails to lower <span class="m"><i>M</i></span>. Every additive interpretation meets both conditions. Dependency pairs, path orders and a polynomial that multiplies the size of <span class="m"><i>s</i></span> by the counter prove termination, and the paper classifies 76 termination methods on this system. For polynomial interpretations that send <span class="m">succ(<i>n</i>)</span> to <span class="m"><i>n</i> + <i>a</i></span>, an algorithm decides if this rule and the base rule <span class="m">recur(<i>b</i>, <i>s</i>, base) → <i>b</i></span> decrease. For <span class="m"><i>β</i><i>n</i> + <i>a</i></span> with <span class="m"><i>β</i> ≥ 2</span>, an algorithm for every case would decide the open two-variable case of Hilbert’s tenth problem. Every numbered result is checked in Lean 4.</p>
+              </details>
+            </div>
+            <div class="paper-actions">
+              <a class="paper-link" href="https://arxiv.org/abs/2512.00081" data-goatcounter-click="out:arxiv.org/abs/2512.00081" target="_blank" rel="noopener">Read paper</a>
+              <a class="paper-link" href="https://github.com/MosesRahnama/Observation-Boundary-Program/blob/main/1.ORIENTATION_BOUNDARY_CLAIM_INDEX.md" data-goatcounter-click="out:github.com/MosesRahnama/Observation-Boundary-Program/blob/main/1.ORIENTATION_BOUNDARY_CLAIM_INDEX.md" target="_blank" rel="noopener">Lean results</a>
+            </div>
+          </li>
+          <li class="paper" id="observer-determinacy">
+            <div class="paper-meta">
+              <span class="badge arxiv">arXiv</span>
+              <span>September 2026 · v5</span>
+              <span class="identifier">2604.22844</span>
+            </div>
+            <div class="paper-body">
+              <h3><a class="paper-title" href="https://arxiv.org/abs/2604.22844" data-goatcounter-click="out:arxiv.org/abs/2604.22844" target="_blank" rel="noopener">Observer Determinacy of Termination Certificates: Sufficient Statistics, Blackwell Comparison, and Simple Projections for Step-Duplicating Recursion</a></h3>
+              <p class="paper-blurb">A termination proof uses an observation of a program, such as the value of its counter. The proof can fail for two reasons. Two states with one observation can need different answers, or the observation can determine an answer that the proof language is unable to express. The paper separates the two cases and measures the extra information that a repair needs.</p>
+              <p class="formula"><span class="m"><i>P</i> = <i>d</i> ∘ <i>q</i> for some <i>d</i></span> <span class="m">⟺</span> <span class="m"><i>q</i>(<i>x</i>) = <i>q</i>(<i>y</i>) implies <i>P</i>(<i>x</i>) = <i>P</i>(<i>y</i>)</span></p>
+              <p>The map <span class="m"><i>q</i> : <i>X</i> → <i>Q</i></span> gives the observation of each state, and <span class="m"><i>P</i> : <i>X</i> → <i>V</i></span> gives the answer. If the condition fails, a side record with <span class="m"><i>k</i></span> symbols repairs it if and only if every observation has at most <span class="m"><i>k</i></span> possible answers. With fewer symbols, the repair has to refuse some states. For a finite <span class="m"><i>X</i></span> with probabilities <span class="m"><i>μ</i></span>, the least probability refused with <span class="m"><i>k</i> ≥ 1</span> symbols is <span class="m">1 − <i>V</i><sub><i>k</i></sub>(<i>μ</i>)</span>, where <span class="m"><i>V</i><sub><i>k</i></sub>(<i>μ</i>)</span> is the best probability of guessing the answer within <span class="m"><i>k</i></span> tries after the observation. This curve is nonincreasing and convex in <span class="m"><i>k</i></span>.</p>
+              <details>
+                <summary><span>Further results</span><span>Hide details</span><span class="sr-only"> for Observer Determinacy of Termination Certificates: Sufficient Statistics, Blackwell Comparison, and Simple Projections for Step-Duplicating Recursion</span></summary>
+                <p>On the rule <span class="m"><i>F</i>(<i>x</i>, <i>y</i>, <i>S</i>(<i>n</i>)) → <i>G</i>(<i>y</i>, <i>F</i>(<i>x</i>, <i>y</i>, <i>n</i>))</span>, the counter determines the rank <span class="m"><i>r</i></span> with <span class="m"><i>r</i>(0) = 0</span> and <span class="m"><i>r</i>(<i>c</i>) = <i>c</i> + 1</span> for <span class="m"><i>c</i> ≥ 1</span>, and <span class="m"><i>r</i></span> decreases at every step. Every expression <span class="m"><i>e</i></span> built from the counter and the copied argument by sums, products, maxima and natural multiples differs from <span class="m"><i>r</i></span>, because <span class="m"><i>e</i>(0, 0) = 0</span> implies <span class="m">2<i>e</i>(1, 0) ≤ <i>e</i>(2, 0)</span>, while <span class="m">2<i>r</i>(1) = 4</span> and <span class="m"><i>r</i>(2) = 3</span>. On finite sets, one observation refines another if and only if its Bayes risk is at most as large for every target and prior, the deterministic case of Blackwell’s comparison. For a deterministic observation and a prior with full support, the criterion is statistical sufficiency of <span class="m"><i>q</i></span> for <span class="m"><i>P</i></span>. The results are formalized in Lean 4.</p>
+              </details>
+            </div>
+            <div class="paper-actions">
+              <a class="paper-link" href="https://arxiv.org/abs/2604.22844" data-goatcounter-click="out:arxiv.org/abs/2604.22844" target="_blank" rel="noopener">Read paper</a>
+              <a class="paper-link" href="https://github.com/MosesRahnama/Observation-Boundary-Program/blob/main/2.OPERATIONAL_INEXPRESSIBILITY_CLAIM_INDEX.md" data-goatcounter-click="out:github.com/MosesRahnama/Observation-Boundary-Program/blob/main/2.OPERATIONAL_INEXPRESSIBILITY_CLAIM_INDEX.md" target="_blank" rel="noopener">Lean results</a>
+            </div>
+          </li>
+          <li class="paper" id="recursor-test">
+            <div class="paper-meta">
+              <span class="badge zenodo">Zenodo</span>
+              <span>December 2026</span>
+              <span class="identifier">10.5281/zenodo.24900983</span>
+            </div>
+            <div class="paper-body">
+              <h3><a class="paper-title" href="https://zenodo.org/records/24900983" data-goatcounter-click="out:zenodo.org/records/24900983" target="_blank" rel="noopener">The Primitive Recursor Test: Construction-Recognition Gap and Representation-Shift Failure in Formal Reasoning in LLMs</a></h3>
+              <p class="paper-blurb">The Primitive Recursor Test asks language models to decide whether two rewrite rules always terminate and to prove the answer. It scores the termination verdict, the mathematical validity of the proof, and the origin of the decisive decrease.</p>
+              <p class="formula"><span class="m"><i>F</i>(<i>x</i>, <i>y</i>, 0) → <i>x</i>,</span>&emsp; <span class="m"><i>F</i>(<i>x</i>, <i>y</i>, <i>S</i>(<i>n</i>)) → <i>G</i>(<i>y</i>, <i>F</i>(<i>x</i>, <i>y</i>, <i>n</i>))</span></p>
+              <p>The second rule copies <span class="m"><i>y</i></span>, so a count of symbols fails as a proof. With <span class="m"><i>x</i> = <i>n</i> = 0</span> and <span class="m"><i>y</i> = <i>S</i>(0)</span>, one step takes a term with six symbols to a term with eight. The proof derived from the rules compares each recursive call with the next, <span class="m"><i>F</i><sup>♯</sup>(<i>x</i>, <i>y</i>, <i>S</i>(<i>n</i>)) → <i>F</i><sup>♯</sup>(<i>x</i>, <i>y</i>, <i>n</i>)</span>. The third argument becomes a proper subterm, so every chain of calls is finite. Thirty models answered in 4,160 sessions. On the two rules, 215 of 240 answers gave the correct termination verdict, 85 passed the check of the whole proof, and 2 of those 85 derived the decrease from the rules. The same models accepted that proof from a supplied list in 452 of 480 answers.</p>
+              <details>
+                <summary><span>Further results</span><span>Hide details</span><span class="sr-only"> for The Primitive Recursor Test: Construction-Recognition Gap and Representation-Shift Failure in Formal Reasoning in LLMs</span></summary>
+                <p>Without the copy of <span class="m"><i>y</i></span>, 120 of 240 answers passed the proof check and 218 gave the correct termination verdict. On eight rules that contain the same recursive step, 80 of 480 answers passed. The models also judged five supplied methods that all prove termination. Each judgment covered the method and the source of its comparison, and 24 of 480 answers were right on all five. Identical prompts led 13 of the 30 models to opposite termination verdicts. The prompts, responses, scoring programs and reference proofs are public.</p>
+              </details>
+            </div>
+            <div class="paper-actions">
+              <a class="paper-link" href="https://zenodo.org/records/24900983" data-goatcounter-click="out:zenodo.org/records/24900983" target="_blank" rel="noopener">Read paper</a>
+              <a class="paper-link" href="https://github.com/MosesRahnama/The-Primitive-Recursor-Test" data-goatcounter-click="out:github.com/MosesRahnama/The-Primitive-Recursor-Test" target="_blank" rel="noopener">Data and code</a>
+            </div>
+          </li>
+          <li class="paper" id="confluence">
+            <div class="paper-meta">
+              <span class="badge ssrn">SSRN</span>
+              <span>July 2026 · Revised October 2026</span>
+              <span class="identifier">10.2139/ssrn.7037939</span>
+            </div>
+            <div class="paper-body">
+              <h3><a class="paper-title" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7037939" data-goatcounter-click="out:papers.ssrn.com/sol3/papers.cfm?abstract_id=7037939" target="_blank" rel="noopener">Confluence on the Normalizing Core: Normal Forms Without Termination or Global Normalization</a></h3>
+              <p class="paper-blurb">A rewrite system can have infinite computations and still give at most one final result for every term. The paper characterizes this property for every binary relation, including those with infinite paths.</p>
+              <p class="formula"><span class="m">UN(<i>R</i>) ⟺ CR(<i>E</i>),</span>&emsp; <span class="m"><i>E</i> = <i>R</i> restricted to <i>N</i></span></p>
+              <p>A normal form of <span class="m"><i>R</i></span> is an element with no outgoing step, and <span class="m"><i>N</i></span> is the set of elements that can reach one. The relation <span class="m"><i>E</i></span> is the normalizing core. <span class="m">UN(<i>R</i>)</span> states that every element reaches at most one normal form, and <span class="m">CR(<i>E</i>)</span> states that any two reducts of one element have a common reduct. The theorem proves that the two are equivalent. A path of <span class="m"><i>R</i></span> that ends in <span class="m"><i>N</i></span> lies in <span class="m"><i>N</i></span>, so <span class="m"><i>R</i></span> and <span class="m"><i>E</i></span> have the same normal forms and the same paths between elements of <span class="m"><i>N</i></span>. A second property requires two normal forms to be equal if steps in either direction connect them. It holds if and only if <span class="m"><i>E</i></span> is confluent and any two elements of <span class="m"><i>N</i></span> connected in <span class="m"><i>R</i></span> are also connected in <span class="m"><i>E</i></span>.</p>
+              <details>
+                <summary><span>Further results</span><span>Hide details</span><span class="sr-only"> for Confluence on the Normalizing Core: Normal Forms Without Termination or Global Normalization</span></summary>
+                <p>Five elements separate the two properties. In the relation <span class="m"><i>a</i> → <i>b</i></span>, <span class="m"><i>a</i> → <i>c</i></span>, <span class="m"><i>c</i> → <i>c</i></span>, <span class="m"><i>d</i> → <i>c</i></span>, <span class="m"><i>d</i> → <i>e</i></span>, every element reaches at most one normal form, and the normal forms <span class="m"><i>b</i></span> and <span class="m"><i>e</i></span> are connected through <span class="m"><i>c</i></span>. For a prescribed normal form of each element, the paper classifies every relation that reaches it. The steps on shortest paths form one such relation, and it terminates. The main theorems are formalized in Lean 4.</p>
+              </details>
+            </div>
+            <div class="paper-actions">
+              <a class="paper-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7037939" data-goatcounter-click="out:papers.ssrn.com/sol3/papers.cfm?abstract_id=7037939" target="_blank" rel="noopener">Read paper</a>
+              <a class="paper-link" href="https://github.com/MosesRahnama/Observation-Boundary-Program/blob/main/3.CONFLUENCE_ON_THE_NORMALIZING_CORE_CLAIM_INDEX.md" data-goatcounter-click="out:github.com/MosesRahnama/Observation-Boundary-Program/blob/main/3.CONFLUENCE_ON_THE_NORMALIZING_CORE_CLAIM_INDEX.md" target="_blank" rel="noopener">Lean results</a>
+            </div>
+          </li>
+          <li class="paper" id="observation-boundary">
+            <div class="paper-meta">
+              <span class="badge ssrn">SSRN</span>
+              <span>October 2026 · Revised December 2026</span>
+              <span class="identifier">10.2139/ssrn.7640059</span>
+            </div>
+            <div class="paper-body">
+              <h3><a class="paper-title" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7640059" data-goatcounter-click="out:papers.ssrn.com/sol3/papers.cfm?abstract_id=7640059" target="_blank" rel="noopener">The Observation-Boundary Algebra: Entangled Merged Pairs and a Universal Licensed Transformer</a></h3>
+              <p class="paper-blurb">Two different states can leave the same record, and every function of that record then has one value on both. The paper describes the lost information with a matrix algebra and finds the least extra record that determines a given target.</p>
+              <p class="formula"><span class="m"><i>A</i><sub><i>q</i></sub> ≅ ∏<sub><i>y</i></sub> <i>M</i><sub><i>n</i>(<i>y</i>)</sub>(ℂ)</span></p>
+              <p>Let <span class="m"><i>q</i> : <i>X</i> → <i>Y</i></span> send each state of a finite set to its record. The projections onto single states and the permutations <span class="m"><i>σ</i></span> with <span class="m"><i>q</i> ∘ <i>σ</i> = <i>q</i></span> generate the algebra <span class="m"><i>A</i><sub><i>q</i></sub></span> of complex matrices with entry zero at <span class="m">(<i>i</i>, <i>j</i>)</span> for <span class="m"><i>q</i>(<i>i</i>) ≠ <i>q</i>(<i>j</i>)</span>. It is a product of matrix algebras, one for each record <span class="m"><i>y</i></span>, and <span class="m"><i>n</i>(<i>y</i>)</span> is the number of states with that record. Two states with one record give <span class="m"><i>M</i><sub>2</sub>(ℂ)</span>, the algebra of one qubit. If they have probabilities <span class="m"><i>κ</i></span> and <span class="m"><i>ρ</i></span> with <span class="m"><i>κ</i> + <i>ρ</i> = 1</span>, the indicator of one state has variance <span class="m"><i>κ</i><i>ρ</i></span>. The pure state <span class="m">√<i>κ</i> |00⟩ + √<i>ρ</i> |11⟩</span> has squared concurrence <span class="m">4<i>κ</i><i>ρ</i></span>, a measure of its entanglement. For a target <span class="m"><i>P</i></span>, the joint record <span class="m"><i>x</i> ↦ (<i>q</i>(<i>x</i>), <i>P</i>(<i>x</i>))</span> is the least refinement of <span class="m"><i>q</i></span> that determines <span class="m"><i>P</i></span>.</p>
+              <details>
+                <summary><span>Further results</span><span>Hide details</span><span class="sr-only"> for The Observation-Boundary Algebra: Entangled Merged Pairs and a Universal Licensed Transformer</span></summary>
+                <p>The paper also bounds the cost of telling two states apart. If each reading costs at least one unit and has triangular discrimination at most <span class="m"><i>δ</i></span> between the two states, then <span class="m"><i>c</i></span> bits about the label cost at least <span class="m"><i>c</i> <i>e</i> ln 2 / <i>δ</i></span> units in expectation. The bound has a pole of order one at <span class="m"><i>δ</i> = 0</span>, the value for two states with one record. In the CHSH form of Bell’s test, the largest score of the pure state above is <span class="m">2√(1 + 4<i>κ</i><i>ρ</i>)</span>. The claim index links the statements to Lean 4 proofs.</p>
+              </details>
+            </div>
+            <div class="paper-actions">
+              <a class="paper-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7640059" data-goatcounter-click="out:papers.ssrn.com/sol3/papers.cfm?abstract_id=7640059" target="_blank" rel="noopener">Read paper</a>
+              <a class="paper-link" href="https://github.com/MosesRahnama/Observation-Boundary-Program/blob/main/6.OBSERVATION_BOUNDARY_ALGEBRA_CLAIM_INDEX.md" data-goatcounter-click="out:github.com/MosesRahnama/Observation-Boundary-Program/blob/main/6.OBSERVATION_BOUNDARY_ALGEBRA_CLAIM_INDEX.md" target="_blank" rel="noopener">Lean results</a>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="media" aria-labelledby="media-title">
+        <div class="section-head">
+          <h2 id="media-title">In the media</h2>
+          <p>Interviews, reporting and commentary on formal methods, commodity markets and real estate.</p>
+        </div>
+
+        <div class="stack">
+          <div class="card press" id="primary-interview">
+            <div class="meta">
+              <span class="outlet">Primary</span>
+              <time datetime="2026-12-11">11 December 2026</time>
+              <span>AI-Tech · Interview</span>
+            </div>
+            <h3><a href="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" data-goatcounter-click="out:theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" target="_blank" rel="noopener">Duplicated data in recursive code can blind standard automated proofs of program termination</a></h3>
+            <p>When recursive software duplicates data during countdown loops, proof assistants can suffer an informational collision that conceals whether the program will ever finish.</p>
+            <blockquote class="quote" cite="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination">“a decoder returns one value per observation, and two states in one fiber with different target values make every decoder wrong on one of them.”</blockquote>
+            <p class="attrib">Moses Rahnama, interviewed by Primary</p>
+            <div class="actions">
+              <a class="btn" href="https://theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" data-goatcounter-click="out:theprimary.com/ai-tech/2026-12-11/duplicated-data-in-recursive-code-can-blind-standard-automated-proofs-of-program-termination" target="_blank" rel="noopener">Read on Primary</a>
+            </div>
+          </div>
+          <div class="card press">
+            <div class="meta">
+              <span class="outlet">Financial Times · Opinion</span>
+              <span>2015</span>
+              <span>Written by Moses Rahnama</span>
+            </div>
+            <h3>
+              <a
+                href="https://www.ft.com/content/c5f0dbb4-3f60-11e5-b98b-87c7270955cf"
+                data-goatcounter-click="out:www.ft.com/content/c5f0dbb4-3f60-11e5-b98b-87c7270955cf"
+                target="_blank"
+                rel="noopener"
+                >Iran faces hurdles in supplying gas to Europe</a
+              >
+            </h3>
+            <blockquote class="quote">
+              “Tehran may be too optimistic in hoping continent could be major
+              export market in years to come.”
+            </blockquote>
+            <p class="attrib">
+              An op-ed on Iranian gas export prospects after the nuclear deal,
+              written as a second-year analyst at Energy Aspects.
+            </p>
+            <div class="actions">
+              <a
+                class="btn"
+                href="https://www.ft.com/content/c5f0dbb4-3f60-11e5-b98b-87c7270955cf"
+                data-goatcounter-click="out:www.ft.com/content/c5f0dbb4-3f60-11e5-b98b-87c7270955cf"
+                target="_blank"
+                rel="noopener"
+                >Read in the FT</a
+              >
+            </div>
+          </div>
+
+          <div class="card press">
+            <div class="meta">
+              <span class="outlet">Forbes</span>
+              <span>7 July 2023</span>
+              <span>Green Buildings · Real-Estate Value</span>
+            </div>
+            <h3>
+              <a
+                href="https://www.forbes.com/sites/zengernews/2023/07/07/advanced-glazings-leads-public-spaces-renewal-with-daylighting-science/"
+                data-goatcounter-click="out:www.forbes.com/sites/zengernews/2023/07/07/advanced-glazings-leads-public-spaces-renewal-with-daylighting-science"
+                target="_blank"
+                rel="noopener"
+                >Advanced Glazings Leads Public Spaces Renewal With Daylighting
+                Science</a
+              >
+            </h3>
+            <blockquote class="quote">
+              “Buildings with higher energy efficiency are attracting greater
+              market prices, however, they also require increased investments.
+              Energy conservation stands out as the most effective strategy to
+              minimize the carbon footprint of real estate assets, while also
+              generating a financial return.”
+            </blockquote>
+            <p class="attrib">Quoted as CEO and founder of Mina Analytics.</p>
+            <div class="actions">
+              <a
+                class="btn"
+                href="https://www.forbes.com/sites/zengernews/2023/07/07/advanced-glazings-leads-public-spaces-renewal-with-daylighting-science/"
+                data-goatcounter-click="out:www.forbes.com/sites/zengernews/2023/07/07/advanced-glazings-leads-public-spaces-renewal-with-daylighting-science"
+                target="_blank"
+                rel="noopener"
+                >Read on Forbes</a
+              >
+            </div>
+          </div>
+
+          <div class="card press">
+            <div class="meta">
+              <span class="outlet">The Wall Street Journal</span>
+              <span>1 February 2023</span>
+              <span>Private Capital · Natural Resources</span>
+            </div>
+            <h3>
+              <a
+                href="https://www.wsj.com/articles/financial-services-roundup-market-talk-11675261207"
+                data-goatcounter-click="out:www.wsj.com/articles/financial-services-roundup-market-talk-11675261207"
+                target="_blank"
+                rel="noopener"
+                >Financial Services Roundup: Market Talk</a
+              >
+            </h3>
+            <blockquote class="quote">
+              Record cash distributions from natural-resources funds have
+              investors “cautiously warming up to this asset class.”
+            </blockquote>
+            <p class="attrib">
+              Moses Rahnama, Preqin's assistant vice-president for research
+              insights, on dry powder in natural-resources private-capital funds
+              falling to 15.5% of total assets in Q4 2022, a record low, as 150
+              funds came to market seeking $41.2bn. Reported by Luis Garcia.
+            </p>
+            <div class="actions">
+              <a
+                class="btn"
+                href="https://www.wsj.com/articles/financial-services-roundup-market-talk-11675261207"
+                data-goatcounter-click="out:www.wsj.com/articles/financial-services-roundup-market-talk-11675261207"
+                target="_blank"
+                rel="noopener"
+                >Read in the WSJ</a
+              >
+            </div>
+          </div>
+
+          <div class="card press">
+            <div class="meta">
+              <span class="outlet">Bloomberg</span>
+              <span>12 January 2016</span>
+              <span>Global LNG · US Exports</span>
+            </div>
+            <h3>
+              <a
+                href="https://gcaptain.com/tugboats-left-useless-find-work-in-u-s-lng-exports/"
+                data-goatcounter-click="out:gcaptain.com/tugboats-left-useless-find-work-in-u-s-lng-exports"
+                target="_blank"
+                rel="noopener"
+                >Tugboats Left Useless by the Shale Boom Finally Have a Job to
+                Do</a
+              >
+            </h3>
+            <blockquote class="quote">
+              The global LNG surplus is set to triple by 2020 amid a “big wave”
+              of new capacity, while demand has slowed and many buyers are
+              trying to renegotiate contracts.
+            </blockquote>
+            <p class="attrib">
+              Moses Rahnama, analyst at Energy Aspects, on the LNG outlook as
+              America's first shale-gas export cargo left Sabine Pass. Reported
+              by Naureen S. Malik, Bloomberg News.
+            </p>
+            <div class="actions">
+              <a
+                class="btn"
+                href="https://www.bloomberg.com/professional/blog/tugboats-left-useless-by-u-s-shale-boom-finally-have-job-to-do/"
+                data-goatcounter-click="out:www.bloomberg.com/professional/blog/tugboats-left-useless-by-u-s-shale-boom-finally-have-job-to-do"
+                target="_blank"
+                rel="noopener"
+                >Read on Bloomberg</a
+              >
+              <a
+                class="btn"
+                href="https://gcaptain.com/tugboats-left-useless-find-work-in-u-s-lng-exports/"
+                data-goatcounter-click="out:gcaptain.com/tugboats-left-useless-find-work-in-u-s-lng-exports"
+                target="_blank"
+                rel="noopener"
+                >Free syndicated copy</a
+              >
+            </div>
+          </div>
+
+          <div class="card press">
+            <div class="meta">
+              <span class="outlet">Bloomberg</span>
+              <span>11 March 2015</span>
+              <span>US Natural Gas · Shale Economics</span>
+            </div>
+            <h3>
+              <a
+                href="https://www.bloomberg.com/news/articles/2015-03-11/haynesville-shale-gas-cost-cuts-lure-drillers-from-marcellus"
+                data-goatcounter-click="out:www.bloomberg.com/news/articles/2015-03-11/haynesville-shale-gas-cost-cuts-lure-drillers-from-marcellus"
+                target="_blank"
+                rel="noopener"
+                >Haynesville Shale Gas Cost Cuts Lure Drillers From Marcellus</a
+              >
+            </h3>
+            <blockquote class="quote">
+              “The break-even cost for new Haynesville gas wells has fallen to
+              about $2.30 to $2.40 per million Btu from $4 two years ago.”
+            </blockquote>
+            <p class="attrib">
+              Moses Rahnama, analyst at Energy Aspects, quoted throughout on
+              Haynesville economics and the pull of a Gulf Coast market opening
+              to LNG exports.
+            </p>
+            <div class="actions">
+              <a
+                class="btn"
+                href="https://www.bloomberg.com/news/articles/2015-03-11/haynesville-shale-gas-cost-cuts-lure-drillers-from-marcellus"
+                data-goatcounter-click="out:www.bloomberg.com/news/articles/2015-03-11/haynesville-shale-gas-cost-cuts-lure-drillers-from-marcellus"
+                target="_blank"
+                rel="noopener"
+                >Read on Bloomberg</a
+              >
+              <a
+                class="btn"
+                href="https://egyptoil-gas.com/news/haynesville-shale-gas-makes-a-comback-after-low-drilling-costs/"
+                data-goatcounter-click="out:egyptoil-gas.com/news/haynesville-shale-gas-makes-a-comback-after-low-drilling-costs"
+                target="_blank"
+                rel="noopener"
+                >Free syndicated copy</a
+              >
+            </div>
+          </div>
+
+          <div class="card press">
+            <div class="meta">
+              <span class="outlet">Speaking</span>
+            </div>
+            <h3>Research Volume and Conference Panels</h3>
+            <p>
+              Moses published more than 500 institutional research notes on natural
+              gas and LNG at Energy Aspects. As AVP of Research Insights at Preqin,
+              he spoke about alternative assets on panels at SuperReturn, LPGP Connect
+              and Fund Finance Association events.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="repos">
+        <div class="section-head">
+          <h2>Open-source repositories</h2>
+        </div>
+
+        <div class="grid">
+          <div class="card res">
+            <h3>
+              <a
+                href="https://github.com/MosesRahnama/Observation-Boundary-Program"
+                data-goatcounter-click="out:github.com/MosesRahnama/Observation-Boundary-Program"
+                target="_blank"
+                rel="noopener"
+                >Observation-Boundary Program</a
+              >
+            </h3>
+            <div class="meta"><span>Lean 100%</span><span>Public</span></div>
+            <p>
+              Lean 4 source and proof indexes for the termination and confluence
+              papers, the RTA-79 counterexample and the observation-boundary algebra.
+              Each index links the claims of a paper to the Lean declarations that
+              prove them.
+            </p>
+          </div>
+
+          <div class="card res">
+            <h3>
+              <a
+                href="https://github.com/MosesRahnama/The-Primitive-Recursor-Test"
+                data-goatcounter-click="out:github.com/MosesRahnama/The-Primitive-Recursor-Test"
+                target="_blank"
+                rel="noopener"
+                >The Primitive Recursor Test</a
+              >
+            </h3>
+            <div class="meta"><span>Python · Lean</span><span>Public</span></div>
+            <p>
+              Data and scoring programs for the Primitive Recursor Test, with every
+              prompt and all 4,160 sessions from 30 language models. Two language
+              models copied the claims of each proof into records, and a Python
+              program scores the records. Lean 4 proofs and TTT2 proofs certified
+              by CeTA support the answer key.
+            </p>
+          </div>
+
+          <div class="card pro">
+            <h3>
+              <a
+                href="https://github.com/MosesRahnama/regional-jet-fuel-arbitrage"
+                data-goatcounter-click="out:github.com/MosesRahnama/regional-jet-fuel-arbitrage"
+                target="_blank"
+                rel="noopener"
+                >Regional Jet-Fuel Arbitrage</a
+              >
+            </h3>
+            <div class="meta"><span>Python · Jupyter</span><span>Public</span></div>
+            <p>
+              Weekly fair values for US regional jet-fuel spreads from EIA
+              balances, a walk-forward backtest, an OpenSky air-traffic nowcast
+              of regional jet demand, and a two-page dashboard with the thesis,
+              the seven charts and every diagnostic test.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Moses Rahnama · <a href="mailto:moses.rahnama@gmail.com">moses.rahnama@gmail.com</a> ·
+        <a href="https://github.com/MosesRahnama">github.com/MosesRahnama</a>
+      </p>
+      <p class="disclaimer">
+        Materials on this page are personal work products shared for
+        professional reference. The 2019 equity pitch is a historical case study
+        and is not investment advice or a current view on any security.
+      </p>
+    </footer>
+    <script>
+      // A static parametric surface. Its coordinates are decorative, independent of market data.
+      (function () {
+        const canvas = document.querySelector(".hero-art canvas");
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        const { sin, cos, exp } = Math;
+        const styles = getComputedStyle(canvas);
+        const color = token => styles.getPropertyValue(token).trim();
+        ctx.scale(2, 2);
+        const wave = (u, v) => {
+          const x = u * 850 + 64 * sin(v * 2.5 + u * 6) - 30;
+          const y = 280 + 78 * v - 58 * u
+            + 90 * sin(u * 8.3 + v * 1.65 - 1.4)
+            + 30 * sin(13 * u - 1.8 * v)
+            - 66 * exp(-((u - .65) ** 2) * 43) * cos(3 * v + 1.2);
+          return [x,y];
+        };
+        const ink = ctx.createLinearGradient(0, 0, 790, 200);
+        ink.addColorStop(0, color("--border-hi"));
+        ink.addColorStop(.38, color("--gold"));
+        ink.addColorStop(.65, color("--accent"));
+        ink.addColorStop(1, color("--brand-ssrn"));
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = .8;
+        for (let j = 0; j <= 70; j++) {
+          const v = j / 35 - 1;
+          ctx.globalAlpha = .26 + .54 * (1 - v * v);
+          ctx.beginPath();
+          for (let i = 0; i <= 260; i++) ctx.lineTo(...wave(i / 260,v));
+          ctx.stroke();
+        }
+        for (let i = 0; i <= 92; i++) {
+          ctx.globalAlpha = .25;
+          ctx.lineWidth = .65;
+          ctx.beginPath();
+          for (let j = 0; j <= 70; j++) ctx.lineTo(...wave(i / 92,j / 35 - 1));
+          ctx.stroke();
+        }
+        ctx.fillStyle = color("--heading");
+        for (const [i,j] of [[24,10],[31,45],[43,63],[49,17],[58,35],[66,5],[76,57],[82,28]]) {
+          const [x,y] = wave(i/92,j/35-1);
+          for (const [r,alpha] of [[6,.09],[2,.96]]) {
+            ctx.globalAlpha = alpha;
+            ctx.beginPath();
+            ctx.arc(x,y,r,0,2*Math.PI);
+            ctx.fill();
+          }
+        }
+      })();
+
+      // Keep the current section visible in the navigation for deep links and scrolling.
+      (function () {
+        const links = [...document.querySelectorAll(".nav-links a")];
+        const sections = links.map(link => document.querySelector(link.hash));
+        const nav = document.querySelector("nav");
+        let active;
+        function highlight() {
+          const threshold = nav.offsetHeight + 45;
+          let index = sections.findLastIndex(section => section.getBoundingClientRect().top <= threshold);
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) index = links.length - 1;
+          if (index === active) return;
+          active = index;
+          links.forEach((link, i) => {
+            if (i === index) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
+        }
+        window.addEventListener("scroll", highlight, {passive:true});
+        window.addEventListener("resize", highlight);
+        window.addEventListener("load", highlight);
+        highlight();
+      })();
+    </script>
+    <script id="main-portfolio-beacon">
+      (function () {
+        "use strict";
+        if (window.__mainBeacon || location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+        window.__mainBeacon = true;
+        var base = "https://alts.minaanalytics.com/terminal/favicon.png";
+        var id = "";
+        try { id = sessionStorage.getItem("main-vb") || ""; } catch (e) { id = ""; }
+        if (!id) {
+          id = "m" + Math.random().toString(36).slice(2, 9);
+          try { sessionStorage.setItem("main-vb", id); } catch (e) {}
+        }
+        var zone = "";
+        try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { zone = ""; }
+        var owner = !!window.__workOwner;
+        var active = 0, sentActive = -1, lastAction = Date.now();
+        function send(kind, target, unload) {
+          if (kind === "tick" && active === sentActive) return;
+          sentActive = active;
+          var url = base + "?hb=" + id + "&src=main&s=" + active + "&e=" + kind +
+            "&t=" + encodeURIComponent(("main/" + (target || "")).slice(0, 80)) + "&w=" + (navigator.webdriver ? 1 : 0) +
+            "&tz=" + encodeURIComponent(zone) + "&vw=" + window.innerWidth + (owner ? "&o=1" : "") +
+            "&n=" + Date.now().toString(36);
+          if (unload && window.fetch) {
+            try { fetch(url, { keepalive: true, mode: "no-cors", credentials: "omit" }); return; } catch (e) {}
+          }
+          new Image().src = url;
+        }
+        function touch() { lastAction = Date.now(); }
+        ["pointerdown", "pointermove", "keydown", "scroll", "touchstart", "wheel"].forEach(function (n) {
+          window.addEventListener(n, touch, { passive: true, capture: true });
+        });
+        setInterval(function () {
+          if (document.visibilityState === "visible" && Date.now() - lastAction < 60000) active += 1;
+        }, 1000);
+        setInterval(function () { send("tick", location.hash, false); }, 15000);
+        window.addEventListener("hashchange", function () { send("tab", location.hash, false); });
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "hidden") send("hide", location.hash, true);
+        });
+        window.addEventListener("pagehide", function () { send("hide", location.hash, true); });
+        document.addEventListener("click", function (ev) {
+          var link = ev.target && ev.target.closest && ev.target.closest("a[href]");
+          if (!link) return;
+          var href = link.getAttribute("href") || "";
+          if (/^https?:/i.test(href)) {
+            var to = href.replace(/^https?:\/\//i, "");
+            send("out", "out:" + to, true);
+            if (!owner && !link.hasAttribute("data-goatcounter-click") && window.goatcounter && window.goatcounter.count) {
+              window.goatcounter.count({ path: "out:" + to.slice(0, 90), title: (link.textContent || to).trim().slice(0, 80), event: true });
+            }
+          }
+        }, true);
+        if ("IntersectionObserver" in window) {
+          var seen = {};
+          var watch = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              var key = entry.target.id || "";
+              if (entry.isIntersecting && key && !seen[key]) {
+                seen[key] = true;
+                send("view", "#" + key, false);
+              }
+            });
+          }, { threshold: 0.25 });
+          document.querySelectorAll("section[id], article[id], div.paper[id]").forEach(function (node) { watch.observe(node); });
+        }
+        send("load", location.hash, false);
+      })();
+    </script>
+    <script data-goatcounter="https://mosesrahnama.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
