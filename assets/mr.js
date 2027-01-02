@@ -111,7 +111,7 @@
     return {
       sc: deepest,
       hi: "p" + moves + ".k" + keys + ".s" + scrolls + ".t" + touches + ".c" + clicks,
-      sd: parts.slice(0, 14).map(function (item) { return item[0].slice(0, 40) + "." + item[1]; }).join(",")
+      sd: parts.slice(0, 40).map(function (item) { return item[0].slice(0, 40) + "." + item[1]; }).join(",")
     };
   }
   function send(kind, target, unload, extra) {
