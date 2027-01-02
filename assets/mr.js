@@ -11,7 +11,7 @@
   var ALTS = /(^|\.)alts\.minaanalytics\.com$|sslip\.io$/.test(L.hostname);
   var BASE = (ALTS ? "" : "https://alts.minaanalytics.com") + "/terminal/favicon.ico";
   var SRC = ALTS ? "" : "main";
-  var OTHER_SITE = ALTS ? /(^|\.)mosesrahnama\.github\.io$/ : /(^|\.)alts\.minaanalytics\.com$/;
+  var OTHER_SITE = /^(mosesrahnama\.github\.io|alts\.minaanalytics\.com|(www\.)?minaanalytics\.com)$/;
   var DOC = /\.(pdf|zip|csv|xlsx|xls|docx|doc|pptx|ppt|tex|bib|ipynb)$/i;
 
   function get(store, key) { try { return store.getItem(key) || ""; } catch (e) { return ""; } }
@@ -79,9 +79,24 @@
   var deepest = 0, moves = 0, keys = 0, scrolls = 0, touches = 0, clicks = 0;
   var dwell = {}, seen = {}, watched = [];
 
+  function view() {
+    var kept = L.search.slice(1).split("&").filter(function (part) {
+      return part && (part.length < 90 || /^node=/.test(part)) && !/^(mv|ref|r|utm_[a-z]+|gclid|fbclid|_ga|_gl)=/i.test(part);
+    }).join("&");
+    return kept ? Q + kept : "";
+  }
   function page() {
     if (ALTS) return ((L.pathname.replace(/^\/terminal/, "") || "/") + L.hash).slice(0, 200);
-    return L.hash.slice(0, 200);
+    return (view() + L.hash).slice(0, 400);
+  }
+  var shown = page(), waiting = shown;
+  function moved() {
+    var here = page();
+    if (here === shown) { waiting = here; return; }
+    if (here !== waiting) { waiting = here; return; }
+    if (Date.now() - lastSend < 900) return;
+    shown = here;
+    send("tab", null, false);
   }
   function engagement() {
     var parts = [];
@@ -107,7 +122,7 @@
     seq += 1;
     var parts = ["hb=" + sid, "v=" + vid];
     if (SRC) parts.push("src=" + SRC, "h=" + enc((L.host + L.pathname).slice(0, 120)));
-    parts.push("s=" + active, "e=" + kind, "t=" + enc(String(target == null ? page() : target).slice(0, 300)), "k=" + seq,
+    parts.push("s=" + active, "e=" + kind, "t=" + enc(String(target == null ? page() : target).slice(0, 400)), "k=" + seq,
       "w=" + (N.webdriver ? 1 : 0), "tz=" + enc(zone), "vw=" + W.innerWidth);
     if (owner) parts.push("o=1");
     for (var key in (extra || {})) {
@@ -184,6 +199,7 @@
   });
 
   setInterval(function () {
+    moved();
     if (D.visibilityState !== "visible" || Date.now() - lastAction >= 60000) return;
     active += 1;
     var middle = W.innerHeight / 2;
@@ -196,7 +212,11 @@
     }
   }, 1000);
   setInterval(function () { send("tick", null, false, engagement()); }, 15000);
-  W.addEventListener("hashchange", function () { send("tab", null, false); });
+  W.addEventListener("hashchange", function () {
+    if (Date.now() - lastSend < 900) return;
+    shown = waiting = page();
+    send("tab", null, false);
+  });
   D.addEventListener("visibilitychange", function () {
     if (D.visibilityState === "hidden") send("hide", null, true, engagement());
   });
