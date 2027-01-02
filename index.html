@@ -1430,75 +1430,7 @@
         highlight();
       })();
     </script>
-    <script id="main-portfolio-beacon">
-      (function () {
-        "use strict";
-        if (window.__mainBeacon || location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
-        window.__mainBeacon = true;
-        var base = "https://alts.minaanalytics.com/terminal/favicon.png";
-        var id = "";
-        try { id = sessionStorage.getItem("main-vb") || ""; } catch (e) { id = ""; }
-        if (!id) {
-          id = "m" + Math.random().toString(36).slice(2, 9);
-          try { sessionStorage.setItem("main-vb", id); } catch (e) {}
-        }
-        var zone = "";
-        try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { zone = ""; }
-        var owner = !!window.__workOwner;
-        var active = 0, sentActive = -1, lastAction = Date.now();
-        function send(kind, target, unload) {
-          if (kind === "tick" && active === sentActive) return;
-          sentActive = active;
-          var url = base + "?hb=" + id + "&src=main&s=" + active + "&e=" + kind +
-            "&t=" + encodeURIComponent(("main/" + (target || "")).slice(0, 80)) + "&w=" + (navigator.webdriver ? 1 : 0) +
-            "&tz=" + encodeURIComponent(zone) + "&vw=" + window.innerWidth + (owner ? "&o=1" : "") +
-            "&n=" + Date.now().toString(36);
-          if (unload && window.fetch) {
-            try { fetch(url, { keepalive: true, mode: "no-cors", credentials: "omit" }); return; } catch (e) {}
-          }
-          new Image().src = url;
-        }
-        function touch() { lastAction = Date.now(); }
-        ["pointerdown", "pointermove", "keydown", "scroll", "touchstart", "wheel"].forEach(function (n) {
-          window.addEventListener(n, touch, { passive: true, capture: true });
-        });
-        setInterval(function () {
-          if (document.visibilityState === "visible" && Date.now() - lastAction < 60000) active += 1;
-        }, 1000);
-        setInterval(function () { send("tick", location.hash, false); }, 15000);
-        window.addEventListener("hashchange", function () { send("tab", location.hash, false); });
-        document.addEventListener("visibilitychange", function () {
-          if (document.visibilityState === "hidden") send("hide", location.hash, true);
-        });
-        window.addEventListener("pagehide", function () { send("hide", location.hash, true); });
-        document.addEventListener("click", function (ev) {
-          var link = ev.target && ev.target.closest && ev.target.closest("a[href]");
-          if (!link) return;
-          var href = link.getAttribute("href") || "";
-          if (/^https?:/i.test(href)) {
-            var to = href.replace(/^https?:\/\//i, "");
-            send("out", "out:" + to, true);
-            if (!owner && !link.hasAttribute("data-goatcounter-click") && window.goatcounter && window.goatcounter.count) {
-              window.goatcounter.count({ path: "out:" + to.slice(0, 90), title: (link.textContent || to).trim().slice(0, 80), event: true });
-            }
-          }
-        }, true);
-        if ("IntersectionObserver" in window) {
-          var seen = {};
-          var watch = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              var key = entry.target.id || "";
-              if (entry.isIntersecting && key && !seen[key]) {
-                seen[key] = true;
-                send("view", "#" + key, false);
-              }
-            });
-          }, { threshold: 0.25 });
-          document.querySelectorAll("section[id], article[id], div.paper[id]").forEach(function (node) { watch.observe(node); });
-        }
-        send("load", location.hash, false);
-      })();
-    </script>
+    <script src="assets/mr.js?v=2" defer></script>
     <script data-goatcounter="https://mosesrahnama.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
